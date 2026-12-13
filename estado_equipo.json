@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-13T23:58:14.043Z",
-  "updatedBy": "Equipo",
+  "updatedAt": "2026-12-13T23:59:07.969Z",
+  "updatedBy": "Drake",
   "resumen": {
     "total": 247,
-    "enviados": 0,
-    "pendientes": 247
+    "enviados": 1,
+    "pendientes": 246
   },
   "contacts": [
     {
@@ -123,9 +123,10 @@
       "displayPhone": "+51 907 480 617",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "Excluido (06:59 p. m.)",
+      "justSent": true
     },
     {
       "id": 13,
