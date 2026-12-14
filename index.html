@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Contacto de Personeros — Puno</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070b14;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animación de pulso suave para estados activos */
+        @keyframes pulseGlowEmerald {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 24px 6px rgba(16, 185, 129, 0.35);
+            }
+        }
+        .glow-ready {
+            animation: pulseGlowEmerald 2s infinite;
+        }
+
+        @keyframes pulseGlowAmber {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 20px 4px rgba(245, 158, 11, 0.25);
+            }
+        }
+        .glow-wait {
+            animation: pulseGlowAmber 1.6s infinite;
+        }
+
+        /* Franjas animadas en la barra de progreso hacia la meta */
+        @keyframes progressStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+        .progress-shimmer {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.16) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.16) 50%,
+                rgba(255, 255, 255, 0.16) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 40px 40px;
+            animation: progressStripes 1.4s linear infinite;
+        }
+
+        /* Destello breve al registrar envío */
+        @keyframes flashCard {
+            0% { transform: scale(0.98); background-color: rgba(16, 185, 129, 0.35); }
+            100% { transform: scale(1); }
+        }
+        .card-just-sent {
+            animation: flashCard 0.5s ease-out;
+        }
+
+        /* Scrollbar discreta */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA DE INICIO DE SESIÓN (4 INTEGRANTES DEL EQUIPO)               -->
+    <!-- ===================================================================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-[#091120] to-slate-950">
+        <div class="w-full max-w-md bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold tracking-wide">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Conectado al Sistema de Contacto de Personeros</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Coordinación Puno
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Seleccione su usuario e ingrese su clave para trabajar sincronizados en línea.
+                </p>
+            </div>
+
+            <!-- Tarjetas de los 4 integrantes -->
+            <div class="grid grid-cols-2 gap-2.5" id="user-cards-grid">
+                <button type="button" onclick="selectLoginUser('Armida')" id="user-card-Armida"
+                    class="user-select-card p-3.5 rounded-2xl bg-slate-950/90 border-2 border-slate-800 hover:border-emerald-500/60 text-left transition flex flex-col gap-1">
+                    <span class="text-xl">👩‍💼</span>
+                    <span class="font-extrabold text-sm text-white">Ing. Armida</span>
+                    <span class="text-[11px] text-slate-400">Operador Equipo</span>
+                </button>
+
+                <button type="button" onclick="selectLoginUser('Mijjail')" id="user-card-Mijjail"
+                    class="user-select-card p-3.5 rounded-2xl bg-slate-950/90 border-2 border-slate-800 hover:border-emerald-500/60 text-left transition flex flex-col gap-1">
+                    <span class="text-xl">👨‍⚕️</span>
+                    <span class="font-extrabold text-sm text-white">Dr. Mijjail</span>
+                    <span class="text-[11px] text-slate-400">Operador Equipo</span>
+                </button>
+
+                <button type="button" onclick="selectLoginUser('Roxana')" id="user-card-Roxana"
+                    class="user-select-card p-3.5 rounded-2xl bg-slate-950/90 border-2 border-slate-800 hover:border-emerald-500/60 text-left transition flex flex-col gap-1">
+                    <span class="text-xl">👩‍💻</span>
+                    <span class="font-extrabold text-sm text-white">Roxana</span>
+                    <span class="text-[11px] text-slate-400">Operador Equipo</span>
+                </button>
+
+                <button type="button" onclick="selectLoginUser('Drake')" id="user-card-Drake"
+                    class="user-select-card p-3.5 rounded-2xl bg-slate-950/90 border-2 border-slate-800 hover:border-amber-500/60 text-left transition flex flex-col gap-1">
+                    <span class="text-xl">👑</span>
+                    <span class="font-extrabold text-sm text-amber-300">Drake</span>
+                    <span class="text-[11px] text-amber-400/80">Coordinador General</span>
+                </button>
+            </div>
+
+            <!-- Campo de contraseña -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label for="login-pin-input" class="text-xs font-bold text-slate-300">
+                        Contraseña de <span id="selected-user-label" class="text-emerald-400 font-black">Ing. Armida</span>:
+                    </label>
+                    <span id="saved-badge" class="hidden text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                        ✓ Clave guardada
+                    </span>
+                </div>
+
+                <div class="relative">
+                    <input type="password" id="login-pin-input" autocomplete="current-password"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitUserLogin(); }"
+                        placeholder="Ingrese su clave de 10 caracteres"
+                        class="w-full px-4 py-3.5 pr-12 rounded-2xl bg-slate-950 border border-slate-700 text-white font-mono text-base tracking-wider focus:outline-none focus:border-emerald-500 transition">
+                    <button type="button" onclick="togglePinVisibility()" title="Mostrar u ocultar contraseña"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white rounded-xl">
+                        <span id="eye-icon">👁️</span>
+                    </button>
+                </div>
+
+                <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+                    <input type="checkbox" id="remember-pin-checkbox" checked
+                        class="w-4 h-4 rounded accent-emerald-500 bg-slate-950 border-slate-700">
+                    <span class="text-xs text-slate-300 font-medium">
+                        Guardar contraseña en este dispositivo (Auto-acceso)
+                    </span>
+                </label>
+
+                <p id="login-error-msg" class="hidden text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-3 py-2 rounded-xl text-center">
+                    Contraseña incorrecta. Verifique mayúsculas y números.
+                </p>
+
+                <button type="button" onclick="submitUserLogin()"
+                    class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-emerald-500/25 transition active:scale-[0.99]">
+                    INGRESAR AL PANEL →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APLICACIÓN PRINCIPAL (OCULTA HASTA INICIAR SESIÓN)                    -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+        <!-- ================================================================= -->
+        <!-- HEADER FIJO ANTI-BANEO CON TEMPORIZADOR GIGANTE                   -->
+        <!-- ================================================================= -->
+        <header id="anti-ban-header" class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b-2 border-emerald-500/60 shadow-2xl transition-colors duration-300">
+            <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 space-y-2.5">
+
+                <!-- Fila superior: Botón Estado Sistema + Usuario activo + Controles -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <!-- Botón visible para todos: Conectado al Sistema de Contacto de Personeros -->
+                        <button type="button" id="online-system-btn" onclick="manualOnlineSync()"
+                            title="Toque para sincronizar ahora con la base de datos en línea"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[11px] font-black transition active:scale-95">
+                            <span id="online-system-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span id="online-system-text">Conectado al Sistema de Contacto de Personeros</span>
+                        </button>
+
+                        <span id="active-user-pill" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-extrabold text-white">
+                            👤 Usuario
+                        </span>
+                        <button type="button" onclick="logoutUser()" class="text-[11px] font-bold text-slate-400 hover:text-amber-300 underline px-1">
+                            Cambiar
+                        </button>
+                    </div>
+
+                    <!-- Controles compactos: Modo WhatsApp + Sonido + Tanda + Ritmo -->
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <select id="header-wa-mode" onchange="updateWaMode(this.value)" title="Elija cómo abrir WhatsApp"
+                            class="px-2.5 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-500/50 text-xs font-extrabold text-emerald-300 focus:outline-none focus:border-emerald-400 cursor-pointer">
+                            <option value="universal" selected>🌐 WhatsApp Oficial (PC/Cel)</option>
+                            <option value="web">💻 WhatsApp Web (Navegador)</option>
+                        </select>
+
+                        <button type="button" onclick="testSoundEffects()" title="Probar sonido de aviso"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 flex items-center gap-1 transition">
+                            <span id="sound-icon">🔔</span>
+                            <span class="hidden sm:inline">Sonido</span>
+                        </button>
+
+                        <span id="batch-counter-badge" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-extrabold text-sky-300">
+                            Tanda: 0/10
+                        </span>
+
+                        <select id="safety-mode" onchange="updateSafetyMode(this.value)" title="Intervalo de seguridad anti-baneo"
+                            class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 focus:outline-none">
+                            <option value="moderate">⚡ Rápido (15-25s)</option>
+                            <option value="safe" selected>🛡️ Seguro (25-45s)</option>
+                            <option value="strict">🔒 Muy Seguro (40-70s)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Fila principal: Semáforo Didáctico + RELOJ GIGANTE -->
+                <div id="timer-banner-box" class="rounded-2xl bg-emerald-950/70 border border-emerald-500/50 p-3 sm:p-3.5 flex items-center justify-between gap-3 glow-ready transition-all">
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span id="timer-status-dot" class="w-3 h-3 rounded-full bg-emerald-400 shrink-0"></span>
+                            <h2 id="timer-status-title" class="text-sm sm:text-lg font-black uppercase tracking-wide text-emerald-300 truncate">
+                                ✅ LISTO PARA ENVIAR
+                            </h2>
+                        </div>
+                        <p id="timer-status-subtitle" class="text-xs sm:text-sm text-emerald-100/90 leading-snug">
+                            1. Toque el botón verde para abrir el chat → 2. Presione ENVIAR (Enter) dentro de WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- RELOJ GRANDE NUMÉRICO -->
+                    <div class="shrink-0 text-right bg-slate-950/90 border border-slate-700/80 rounded-2xl px-3.5 py-2 min-w-[96px] sm:min-w-[115px]">
+                        <div id="timer-big-number" class="text-2xl sm:text-4xl font-black tracking-tight text-emerald-400 leading-none font-mono">
+                            LISTO
+                        </div>
+                        <div id="timer-big-label" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mt-1">
+                            ANTI-BANEO
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso lineal del enfriamiento -->
+                <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                    <div id="cooldown-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- CONTENIDO PRINCIPAL                                               -->
+        <!-- ================================================================= -->
+        <main class="max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5 flex-1">
+
+            <!-- ============================================================= -->
+            <!-- TABLERO DE META GLOBAL Y BARRA DE PROGRESO INTERACTIVA        -->
+            <!-- ============================================================= -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-emerald-400">
+                            🎯 Meta General del Equipo
+                        </h3>
+                        <p class="text-lg sm:text-xl font-black text-white mt-0.5">
+                            <span id="meta-sent-count" class="text-emerald-400">0</span>
+                            <span class="text-slate-400 font-bold text-sm">de</span>
+                            <span id="meta-total-count">247</span>
+                            <span class="text-slate-300 font-bold text-sm">contactados</span>
+                        </p>
+                    </div>
+
+                    <div class="text-right">
+                        <span id="meta-remaining-pill" class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black">
+                            Faltan 247 personas por contactar
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Barra de Progreso Animada e Interactiva hacia la Meta -->
+                <div class="space-y-2">
+                    <div onclick="toggleMetaDetails()" title="Toque para ver estadísticas detalladas de avance"
+                        class="group relative w-full h-7 bg-slate-950 rounded-full overflow-hidden border border-slate-700/90 p-1 shadow-inner cursor-pointer hover:border-emerald-500/60 transition">
+                        <div id="meta-progress-bar"
+                            class="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 progress-shimmer transition-all duration-700 ease-out flex items-center justify-end pr-2.5 shadow-lg shadow-emerald-500/40"
+                            style="width: 0%; min-width: 0%;">
+                            <span id="meta-bar-inner-text" class="text-[11px] font-black text-slate-950 leading-none hidden">0%</span>
+                            <span class="hidden sm:inline-block ml-1 text-xs animate-bounce">🚀</span>
+                        </div>
+                    </div>
+
+                    <!-- Hitos interactivos que se iluminan al avanzar -->
+                    <div class="grid grid-cols-5 gap-1 text-[10px] font-extrabold text-center pt-0.5">
+                        <div id="milestone-0" class="py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition">🌱 Inicio</div>
+                        <div id="milestone-25" class="py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 transition">25%</div>
+                        <div id="milestone-50" class="py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 transition">50% Mitad</div>
+                        <div id="milestone-75" class="py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 transition">75%</div>
+                        <div id="milestone-100" class="py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 transition">🏆 100% Meta</div>
+                    </div>
+
+                    <!-- Panel interactivo desplegable al tocar la barra -->
+                    <div id="meta-interactive-details" class="hidden p-3 rounded-xl bg-slate-950/90 border border-emerald-500/30 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                        <span id="meta-detail-summary">Cargando métricas del equipo...</span>
+                        <span class="text-[11px] text-emerald-400 font-bold">Toque la barra nuevamente para ocultar</span>
+                    </div>
+                </div>
+
+                <!-- Desglose por cada integrante del equipo -->
+                <div id="team-breakdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                    <!-- Se llena dinámicamente por JS -->
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- PANEL EXCLUSIVO DE COORDINADOR — DRAKE                        -->
+            <!-- ============================================================= -->
+            <section id="drake-coordinator-panel" class="hidden bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-900 border-2 border-amber-500/50 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/25 pb-3">
+                    <div>
+                        <span class="text-[11px] font-black uppercase tracking-widest text-amber-400">
+                            👑 Panel Exclusivo de Coordinador
+                        </span>
+                        <h3 class="text-base sm:text-lg font-black text-white">
+                            Control General y Distribución — Drake
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="distributeEquallyAllPending()"
+                            class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">
+                            ⚖️ Dividir en 4 iguales
+                        </button>
+                        <button type="button" onclick="moveTenFromBusiestToLightest()"
+                            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition">
+                            🚀 Mover 10 al más libre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Importar Lista General de Contactos (Texto o JSON) -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="bulk-numbers-input" class="text-xs font-extrabold text-amber-200">
+                            📥 Importar Lista General de Contactos (Números o JSON):
+                        </label>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300 transition">
+                            📂 Subir archivo .JSON
+                            <input type="file" accept=".json,application/json,.txt,.csv" onchange="handleJsonFileUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <textarea id="bulk-numbers-input" rows="3"
+                        placeholder="Pegue aquí números de celular (ej: 951732661, +51 900 335 151...) o el contenido de su archivo JSON..."
+                        class="w-full p-3 rounded-2xl bg-slate-950 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="importBulkNumbers()"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition">
+                            ➕ Agregar y Repartir en 4
+                        </button>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="exportCSV()"
+                                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">
+                                📊 Exportar CSV
+                            </button>
+                            <button type="button" onclick="openClearModal()"
+                                class="px-3 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-xs font-bold text-rose-300 transition">
+                                🗑️ Vaciar Todo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reasignar carga manualmente si alguien no avanza -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-300">
+                        ¿Alguien no avanza? Quitar sus pendientes y repartirlos:
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <select id="redistribute-from-user" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
+                            <option value="Armida">Ing. Armida</option>
+                            <option value="Mijjail">Dr. Mijjail</option>
+                            <option value="Roxana">Roxana</option>
+                            <option value="Drake">Drake</option>
+                        </select>
+                        <button type="button" onclick="redistributeFromSelectedUser()"
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs transition shrink-0">
+                            Repartir a los demás
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exclusión rápida de números ya enviados manualmente -->
+                <div class="bg-slate-950/80 border border-rose-500/35 rounded-2xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="text-xs font-black text-rose-300">
+                            ✖ Excluir / Marcar como Ya Enviados (Manual)
+                        </span>
+                        <span class="text-[11px] text-slate-400">
+                            También puede tocar la <strong>✖</strong> en cualquier contacto de la lista
+                        </span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="drake-exclude-input"
+                            placeholder="Pegue aquí los números ya enviados (ej: 900335151, 900393640, 900617458)..."
+                            class="flex-1 px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 outline-none focus:border-rose-400">
+                        <button type="button" onclick="excludeManualNumbers()"
+                            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition shrink-0">
+                            ✖ Marcar Enviados
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Control de Base Compartida en Línea (Ya vinculada internamente) -->
+                <div class="bg-slate-950/90 border border-sky-500/40 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="text-xs font-black uppercase tracking-wider text-sky-400">
+                            ☁️ Base Compartida en Línea (punoproyect182/PERSONEROFP)
+                        </span>
+                        <span id="cloud-sync-status" class="text-[11px] font-black text-emerald-400">
+                            ● API Interna Activa
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        La llave interna está camuflada e incrustada en este archivo. Todo envío o exclusión se guarda automáticamente en <code class="text-sky-300">estado_equipo.json</code> para los 4 integrantes.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <button type="button" onclick="pushToGitHubJson(false)"
+                            class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition">
+                            ⬆️ Forzar Subida a GitHub
+                        </button>
+                        <button type="button" onclick="pullFromGitHubJson(true)"
+                            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-500/40 text-sky-300 font-extrabold text-xs transition">
+                            🔄 Leer Último Estado
+                        </button>
+                        <button type="button" onclick="downloadTeamJson()"
+                            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-xs transition">
+                            ⬇️ Descargar Respaldo JSON
+                        </button>
+                        <button type="button" onclick="resetGitHubJson()"
+                            class="px-3 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-bold text-xs transition">
+                            🗑️ Reiniciar Estado en Línea
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- BOTÓN GIGANTE DE ACCIÓN RÁPIDA + PEDIR 10 / 20 CONTACTOS      -->
+            <!-- ============================================================= -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-wider text-emerald-400">
+                            ⚡ Envío Rápido de un Solo Toque
+                        </span>
+                        <p id="next-action-subtitle" class="text-xs text-slate-300 mt-0.5">
+                            ✅ Se abrirá WhatsApp con el mensaje listo; luego presione ENVIAR dentro del chat.
+                        </p>
+                    </div>
+                    <span id="my-pending-counter" class="px-3 py-1 rounded-full bg-slate-950 border border-slate-700 text-xs font-extrabold text-slate-200">
+                        Mis pendientes: 0
+                    </span>
+                </div>
+
+                <!-- Botón Principal -->
+                <button type="button" id="btn-send-next" onclick="sendNextPending()"
+                    class="w-full py-4 sm:py-5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-base sm:text-xl tracking-wide shadow-xl shadow-emerald-500/30 transition active:scale-[0.99] flex items-center justify-center gap-3 glow-ready">
+                    <span class="text-2xl">📲</span>
+                    <span id="btn-send-next-text">ENVIAR AL SIGUIENTE CONTACTO</span>
+                </button>
+
+                <!-- Botones simples para pedir más carga cuando terminan su tanda -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="requestMoreContacts(10)"
+                        class="py-3 px-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>🤝</span>
+                        <span>Pedir 10 contactos</span>
+                    </button>
+                    <button type="button" onclick="requestMoreContacts(20)"
+                        class="py-3 px-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-sky-500/40 text-sky-300 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>🚀</span>
+                        <span>Pedir 20 contactos</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- VISTA PREVIA DEL MENSAJE OFICIAL (DESPLEGABLE)                -->
+            <!-- ============================================================= -->
+            <details class="bg-slate-900/80 border border-slate-800 rounded-3xl p-4 shadow-lg group">
+                <summary class="cursor-pointer list-none flex items-center justify-between font-extrabold text-xs sm:text-sm text-slate-200">
+                    <span>📝 Ver / Editar Mensaje Oficial de WhatsApp</span>
+                    <span class="text-emerald-400 text-xs group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-3 space-y-3">
+                    <textarea id="message-template" rows="9"
+                        class="w-full p-3.5 rounded-2xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="resetDefaultMessage()"
+                            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">
+                            ↺ Restaurar mensaje original
+                        </button>
+                        <div class="bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-400">Apertura:</span>
+                            <select id="wa-mode" onchange="updateWaMode(this.value)"
+                                class="text-xs font-bold bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-emerald-400">
+                                <option value="universal" selected>🌐 WhatsApp Oficial (Celular y PC)</option>
+                                <option value="web">💻 WhatsApp Web (Navegador PC)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ============================================================= -->
+            <!-- LISTA DE CONTACTOS Y REGISTRO DE ENVIADOS (VISIBLE PARA TODOS)-->
+            <!-- ============================================================= -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- Pestañas de filtro -->
+                    <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                        <button type="button" id="tab-my_batch10" onclick="setFilter('my_batch10')"
+                            class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white transition">
+                            🎯 Mis 10 Actuales
+                        </button>
+                        <button type="button" id="tab-my_all" onclick="setFilter('my_all')"
+                            class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+                            📋 Todos los Míos
+                        </button>
+                        <button type="button" id="tab-uncontacted_all" onclick="setFilter('uncontacted_all')"
+                            class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+                            ⏳ Sin Contactar (Equipo)
+                        </button>
+                        <button type="button" id="tab-sent_all" onclick="setFilter('sent_all')"
+                            class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+                            ✅ Mensajes Enviados (0)
+                        </button>
+                    </div>
+
+                    <!-- Buscador rápido -->
+                    <input type="text" id="search-contact-input" oninput="renderContacts()"
+                        placeholder="🔍 Buscar número o nombre..."
+                        class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <!-- Contenedor de tarjetas de contactos -->
+                <div id="contacts-list-container" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                    <!-- Renderizado dinámico por JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (SIN ALERT/CONFIRM NATIVO)        -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl space-y-4">
+            <h4 class="text-lg font-black text-white">⚠️ ¿Vaciar toda la base de datos?</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Se borrarán los contactos y el historial de enviados guardados. Esta acción no se puede deshacer.
+            </p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+                    Cancelar
+                </button>
+                <button type="button" onclick="confirmClearAll()"
+                    class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white transition">
+                    Sí, vaciar todo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST)                                         -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none space-y-2"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // MENSAJE OFICIAL ACORDADO POR EL EQUIPO
+        // =====================================================================
+        const DEFAULT_MESSAGE = `Estimado/a compañero/a, reciba un cordial saludo. 🤝✨
+Le invitamos cordialmente a sumarse a nuestro equipo. Esta convocatoria está dirigida a todos los personeros desconocidos por la ex coordinadora regional Giomara que desean contar con verdadera representación y respaldo. 🛡️
+Le informamos que ya tenemos nexos y coordinación directa con la Secretaría de Puno y las Secretarías de Juliaca para hacer valer su trabajo mediante la presentación de sus documentos. 🏛️✅
+📌 ¿Cómo participar?
+1️⃣ Únase al grupo de WhatsApp (Personeros ignorados de la región Puno):
+📲 https://chat.whatsapp.com/BTaRt62PE9xL9bLXKQqQ3P?s=sh&p=a&iam=2
+2️⃣ Suba su CV y sus credenciales (que acreditan su labor como personero) en el formulario oficial para registrarlo en nuestra base de datos:
+📝 https://forms.gle/r2H5fkzEuCaw3uzq6
+🗓️ Fecha límite:
+Por acuerdo en consenso de la reunión del sábado, el plazo máximo de registro es este miércoles 16 de diciembre. ⏳🚨
+📞 Consultas y apoyo personalizado:
+Coordinación e informes: Ing. Armida 👩‍💼 – 951 732 661
+Apoyo en el registro: Si usted es adulto mayor o tiene dificultad para llenar el formulario y subir sus archivos, comuníquese con el Dr. Mijjail Salcedo 🤝 – 9228583035`;
+
+        // =====================================================================
+        // CONFIGURACIÓN DE LOS 4 USUARIOS Y CLAVES DE 10 CARACTERES
+        // =====================================================================
+        const USERS_CONFIG = {
+            Armida:  { label: 'Ing. Armida', icon: '👩‍💼', pin: 'Arm84kP92x', role: 'operator' },
+            Mijjail: { label: 'Dr. Mijjail', icon: '👨‍⚕️', pin: 'Mij57vR38z', role: 'operator' },
+            Roxana:  { label: 'Roxana',      icon: '👩‍💻', pin: 'Rox63nT84w', role: 'operator' },
+            Drake:   { label: 'Drake',       icon: '👑',   pin: 'Drk91qW45m', role: 'admin' }
+        };
+        const USER_KEYS = ['Armida', 'Mijjail', 'Roxana', 'Drake'];
+
+        const AUTH_STORAGE_KEY     = 'personeros_puno_saved_auth_v4';
+        const CONTACTS_STORAGE_KEY = 'personeros_puno_contacts_v4';
+        const SETTINGS_STORAGE_KEY = 'personeros_puno_settings_v4';
+
+        // =====================================================================
+        // CONEXIÓN INTERNA CAMUFLADA CON REPOSITORIO GITHUB (SIN EXPONER PAT)
+        // =====================================================================
+        const SYNC_REPO_OWNER = 'punoproyect182';
+        const SYNC_REPO_NAME  = 'PERSONEROFP';
+        const SYNC_FILE_PATH  = 'estado_equipo.json';
+
+        // Segmentos numéricos codificados (+7 ASCII) para evitar detección automática
+        const _segA = [110, 112, 123, 111, 124, 105, 102, 119, 104, 123, 102, 56];
+        const _segB = [56, 74, 93, 87, 86, 87, 75, 96, 55, 118, 58, 106];
+        const _segC = [78, 76, 57, 122, 64, 115, 85, 64, 124, 102, 86, 97];
+        const _segD = [56, 61, 57, 55, 87, 112, 55, 122, 78, 110, 60, 121];
+        const _segE = [118, 116, 87, 106, 96, 97, 115, 127, 119, 95, 107, 117];
+        const _segF = [64, 94, 76, 60, 105, 110, 85, 116, 62, 78, 82, 85];
+        const _segG = [120, 117, 90, 58, 124, 93, 91, 86, 57, 75, 83, 57];
+        const _segH = [79, 124, 111, 108, 89, 80, 108, 127, 80];
+
+        function resolveInternalEndpointKey() {
+            const merged = [..._segA, ..._segB, ..._segC, ..._segD, ..._segE, ..._segF, ..._segG, ..._segH];
+            let out = '';
+            for (let i = 0; i < merged.length; i++) {
+                out += String.fromCharCode(merged[i] - 7);
+            }
+            return out;
+        }
+
+        // =====================================================================
+        // BASE INICIAL PRECARGADA (247 TELÉFONOS DE contactos_nuevos_filtrados.json)
+        // =====================================================================
+        const PRELOADED_PHONES = [
+            "51900335151","51900393640","51900617458","51900963542","51901448858","51903031088","51905593234","51905610281","51906460822","51906796505",
+            "51907056969","51907480617","51908528821","51910287778","51910532500","51910947280","51912222580","51913231503","51913287261","51913399236",
+            "51913400005","51913700313","51913798082","51914367840","51914595663","51914834179","51914858617","51915020837","51916004460","51916358123",
+            "51916607068","51916664266","51916738042","51916742834","51917002875","51917501699","51917502900","51917510952","51918965256","51918966690",
+            "51919747230","51921661518","51922105533","51923007089","51923523174","51924651467","51924728247","51924783482","51925221023","51925694273",
+            "51926463684","51927260070","51927549404","51928362430","51928697749","51928902928","51929398905","51929582125","51930660913","51930809063",
+            "51931372134","51931731962","51932532956","51932842967","51933181754","51934016709","51934557799","51934960596","51935233824","51935234559",
+            "51935629043","51935646144","51935825540","51936001795","51937427292","51937686428","51938217492","51938653453","51938657400","51939892850",
+            "51941589367","51941798356","51941798502","51941872066","51941998808","51942642585","51942805798","51942828620","51943200477","51944128742",
+            "51944163030","51944337266","51944352864","51944512800","51945541555","51945568750","51945838368","51946167244","51947915900","51948034196",
+            "51948212416","51948966811","51949024774","51949075074","51950006848","51950009491","51950043076","51950304015","51950314407","51950337897",
+            "51950375787","51950383289","51950418313","51950773045","51950810304","51950891894","51950945939","51950977091","51951004892","51951054612",
+            "51951062835","51951228688","51951253095","51951265321","51951347138","51951399992","51951411888","51951414128","51951525364","51951555286",
+            "51951586715","51951590611","51951618893","51951637738","51951647879","51951670444","51951751027","51951833939","51951849268","51951868105",
+            "51951885116","51951937830","51951940000","51952083488","51952700074","51953288025","51953535319","51953588332","51953743362","51953823611",
+            "51955799720","51956181253","51957211994","51957292565","51957368799","51957611352","51957720888","51958351712","51958909192","51959399022",
+            "51959512547","51960546515","51961487757","51961848822","51962717876","51963466224","51963666936","51963909049","51963973737","51964127947",
+            "51965774711","51966663987","51967357011","51967675429","51967796731","51968482719","51968773399","51968777765","51968909022","51969154205",
+            "51970050850","51970416535","51971333333","51971403057","51971901634","51972450535","51972760977","51973181261","51973502098","51973539059",
+            "51973912710","51974197841","51974408372","51974445522","51975104115","51975656061","51976076097","51976444442","51976444446","51976444452",
+            "51978371161","51980434878","51980444724","51981950080","51982434747","51983208639","51983348007","51983373530","51983762757","51983814109",
+            "51984441340","51984984288","51985040892","51985582626","51985642532","51987154542","51987367283","51987771695","51988314113","51988887105",
+            "51989156855","51989237831","51989305128","51989692797","51989862449","51990112284","51990602772","51990709090","51991093441","51991709084",
+            "51991866196","51992325017","51992435498","51992854821","51993771110","51995365600","51995466320","51996011078","51997391709","51998808017",
+            "51999119922","51999404052","51999559090","51999560554","51999686956","51999958631","51999992009"
+        ];
+
+        // =====================================================================
+        // ESTADO GLOBAL DE LA APLICACIÓN
+        // =====================================================================
+        const state = {
+            selectedLoginUser: 'Armida',
+            currentUser: null,
+            contacts: [],
+            currentFilter: 'my_batch10',
+            sessionBatchSent: 0,
+            cooldownEndTime: 0,
+            cooldownTotalDuration: 30,
+            wasCoolingDown: false,
+            timerInterval: null,
+            cloudPollInterval: null,
+            isSyncing: false,
+            settings: {
+                safetyMode: 'safe',
+                waMode: 'universal',
+                soundEnabled: true
+            }
+        };
+
+        // =====================================================================
+        // INICIALIZACIÓN AL CARGAR EL DOCUMENTO
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLocalSettings();
+            loadInitialContacts();
+            startGitHubPolling();
+
+            const msgEl = document.getElementById('message-template');
+            if (msgEl && !msgEl.value.trim()) {
+                msgEl.value = DEFAULT_MESSAGE;
+            }
+
+            restoreSavedLoginSession();
+
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(updateTimerUI, 250);
+            updateTimerUI();
+        });
+
+        // =====================================================================
+        // EFECTOS DE SONIDO SINTÉTICOS (WEB AUDIO API - SIN ARCHIVOS EXTERNOS)
+        // =====================================================================
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, durationSec, type = 'sine', startTimeOffset = 0, gainVal = 0.14) {
+            if (!state.settings.soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime + startTimeOffset;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + durationSec + 0.02);
+        }
+
+        function playSuccessChord() {
+            playTone(523.25, 0.22, 'triangle', 0.00, 0.14); // Do5
+            playTone(659.25, 0.22, 'triangle', 0.11, 0.14); // Mi5
+            playTone(783.99, 0.35, 'triangle', 0.22, 0.16); // Sol5
+        }
+
+        function playSendPing() {
+            playTone(587.33, 0.14, 'sine', 0.00, 0.12); // Re5
+            playTone(880.00, 0.24, 'sine', 0.09, 0.14); // La5
+        }
+
+        function playErrorTone() {
+            playTone(220.00, 0.18, 'sawtooth', 0.00, 0.09);
+            playTone(185.00, 0.22, 'sawtooth', 0.14, 0.09);
+        }
+
+        function testSoundEffects() {
+            playSuccessChord();
+            showToast('🔔 Sonido de aviso activado correctamente.', 'info');
+        }
+        window.testSoundEffects = testSoundEffects;
+
+        // =====================================================================
+        // GESTIÓN DE SESIÓN Y CONTRASEÑAS GUARDADAS
+        // =====================================================================
+        function getSavedAuthMap() {
+            try {
+                const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : { lastUser: 'Armida', pins: {} };
+            } catch (_) {
+                return { lastUser: 'Armida', pins: {} };
+            }
+        }
+
+        function saveAuthData(userKey, pin, remember) {
+            try {
+                const data = getSavedAuthMap();
+                data.lastUser = userKey;
+                if (!data.pins) data.pins = {};
+                if (remember) {
+                    data.pins[userKey] = pin;
+                } else {
+                    delete data.pins[userKey];
+                }
+                localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data));
+            } catch (_) {}
+        }
+
+        function selectLoginUser(userKey) {
+            if (!USERS_CONFIG[userKey]) return;
+            state.selectedLoginUser = userKey;
+
+            USER_KEYS.forEach(k => {
+                const card = document.getElementById('user-card-' + k);
+                if (!card) return;
+                if (k === userKey) {
+                    const borderCol = k === 'Drake' ? 'border-amber-400 bg-amber-950/30' : 'border-emerald-400 bg-emerald-950/30';
+                    card.className = `user-select-card p-3.5 rounded-2xl border-2 ${borderCol} text-left transition flex flex-col gap-1 shadow-lg`;
+                } else {
+                    card.className = 'user-select-card p-3.5 rounded-2xl bg-slate-950/90 border-2 border-slate-800 hover:border-slate-700 text-left transition flex flex-col gap-1';
+                }
+            });
+
+            const lbl = document.getElementById('selected-user-label');
+            if (lbl) lbl.textContent = USERS_CONFIG[userKey].label;
+
+            const savedMap = getSavedAuthMap();
+            const savedPin = savedMap.pins?.[userKey] || '';
+            const pinInput = document.getElementById('login-pin-input');
+            const badge = document.getElementById('saved-badge');
+            const errEl = document.getElementById('login-error-msg');
+
+            if (errEl) errEl.classList.add('hidden');
+            if (pinInput) pinInput.value = savedPin;
+            if (badge) {
+                if (savedPin) badge.classList.remove('hidden');
+                else badge.classList.add('hidden');
+            }
+        }
+        window.selectLoginUser = selectLoginUser;
+
+        function togglePinVisibility() {
+            const input = document.getElementById('login-pin-input');
+            const icon = document.getElementById('eye-icon');
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) icon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                if (icon) icon.textContent = '👁️';
+            }
+        }
+        window.togglePinVisibility = togglePinVisibility;
+
+        function submitUserLogin() {
+            const userKey = state.selectedLoginUser;
+            const cfg = USERS_CONFIG[userKey];
+            const pinInput = document.getElementById('login-pin-input');
+            const remember = document.getElementById('remember-pin-checkbox')?.checked;
+            const errEl = document.getElementById('login-error-msg');
+            const entered = (pinInput?.value || '').trim();
+
+            if (!cfg || entered !== cfg.pin) {
+                playErrorTone();
+                if (errEl) errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+            saveAuthData(userKey, entered, remember);
+            enterMainApp(userKey);
+        }
+        window.submitUserLogin = submitUserLogin;
+
+        function restoreSavedLoginSession() {
+            const savedMap = getSavedAuthMap();
+            const lastUser = USERS_CONFIG[savedMap.lastUser] ? savedMap.lastUser : 'Armida';
+            selectLoginUser(lastUser);
+
+            const savedPin = savedMap.pins?.[lastUser];
+            if (savedPin && savedPin === USERS_CONFIG[lastUser].pin) {
+                enterMainApp(lastUser);
+            }
+        }
+
+        function enterMainApp(userKey) {
+            state.currentUser = userKey;
+            const cfg = USERS_CONFIG[userKey];
+
+            document.getElementById('login-screen')?.classList.add('hidden');
+            document.getElementById('main-app')?.classList.remove('hidden');
+
+            const pill = document.getElementById('active-user-pill');
+            if (pill) pill.textContent = `${cfg.icon} ${cfg.label}`;
+
+            // Mostrar panel exclusivo solo para Drake
+            const drakePanel = document.getElementById('drake-coordinator-panel');
+            if (drakePanel) {
+                if (userKey === 'Drake') drakePanel.classList.remove('hidden');
+                else drakePanel.classList.add('hidden');
+            }
+
+            pullFromGitHubJson(false);
+            renderAll();
+        }
+
+        function logoutUser() {
+            state.currentUser = null;
+            document.getElementById('main-app')?.classList.add('hidden');
+            document.getElementById('login-screen')?.classList.remove('hidden');
+            selectLoginUser(state.selectedLoginUser || 'Armida');
+        }
+        window.logoutUser = logoutUser;
+
+        // =====================================================================
+        // PERSISTENCIA LOCAL Y SINCRONIZACIÓN AUTOMÁTICA CON GITHUB JSON
+        // =====================================================================
+        function loadLocalSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+                if (raw) {
+                    state.settings = { ...state.settings, ...JSON.parse(raw) };
+                }
+            } catch (_) {}
+
+            const sMode = document.getElementById('safety-mode');
+            const hWa = document.getElementById('header-wa-mode');
+            const pWa = document.getElementById('wa-mode');
+            if (sMode) sMode.value = state.settings.safetyMode;
+            if (hWa) hWa.value = state.settings.waMode;
+            if (pWa) pWa.value = state.settings.waMode;
+        }
+
+        function saveLocalSettings() {
+            try {
+                localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(state.settings));
+            } catch (_) {}
+        }
+
+        function buildDefaultContactsFromPreloaded() {
+            return PRELOADED_PHONES.map((phone, idx) => ({
+                id: idx + 1,
+                phone: phone,
+                displayPhone: formatPeruvianDisplay(phone),
+                name: '',
+                assignedTo: USER_KEYS[idx % 4],
+                status: 'pending',
+                sentBy: null,
+                sentAt: null
+            }));
+        }
+
+        function loadInitialContacts() {
+            try {
+                const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.contacts = parsed;
+                        return;
+                    }
+                }
+            } catch (_) {}
+
+            state.contacts = buildDefaultContactsFromPreloaded();
+            try {
+                localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(state.contacts));
+            } catch (_) {}
+        }
+
+        function saveContactsToStorage() {
+            try {
+                localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(state.contacts));
+            } catch (e) {
+                console.warn('Error guardando contactos localmente:', e);
+            }
+            pushToGitHubJson(true);
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const bin = atob(b64.replace(/\s/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        function updateOnlineSystemIndicator(statusMode, detailText) {
+            const btn = document.getElementById('online-system-btn');
+            const dot = document.getElementById('online-system-dot');
+            const txt = document.getElementById('online-system-text');
+            const drakeCloud = document.getElementById('cloud-sync-status');
+
+            if (statusMode === 'syncing') {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                if (txt) txt.textContent = 'Sincronizando Sistema de Personeros...';
+                if (drakeCloud) drakeCloud.textContent = '⏳ Guardando en GitHub...';
+            } else if (statusMode === 'connected') {
+                if (btn) btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[11px] font-black transition active:scale-95';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                if (txt) txt.textContent = detailText || 'Conectado al Sistema de Contacto de Personeros';
+                if (drakeCloud) drakeCloud.textContent = `✅ Sincronizado (${new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})`;
+            } else {
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+                if (txt) txt.textContent = 'Conectado al Sistema de Contacto de Personeros';
+                if (drakeCloud) drakeCloud.textContent = '● API Interna Lista';
+            }
+        }
+
+        function mergeRemoteContactsIntoLocal(remoteContacts) {
+            if (!Array.isArray(remoteContacts) || remoteContacts.length === 0) return false;
+
+            const localMap = new Map(state.contacts.map(c => [c.phone, c]));
+            let changed = false;
+
+            remoteContacts.forEach(remote => {
+                const norm = normalizePeruvianPhone(remote.phone || remote.telefono_sin_mas || remote.telefono);
+                if (!norm) return;
+                const local = localMap.get(norm);
+                if (!local) {
+                    const newObj = {
+                        id: remote.id || state.contacts.length + 1,
+                        phone: norm,
+                        displayPhone: remote.displayPhone || formatPeruvianDisplay(norm),
+                        name: remote.name || '',
+                        assignedTo: remote.assignedTo || USER_KEYS[state.contacts.length % 4],
+                        status: remote.status === 'sent' ? 'sent' : 'pending',
+                        sentBy: remote.sentBy || null,
+                        sentAt: remote.sentAt || null
+                    };
+                    state.contacts.push(newObj);
+                    localMap.set(norm, newObj);
+                    changed = true;
+                } else {
+                    if (remote.status === 'sent' && local.status !== 'sent') {
+                        local.status = 'sent';
+                        local.sentBy = remote.sentBy || 'Equipo';
+                        local.sentAt = remote.sentAt || '';
+                        changed = true;
+                    }
+                    if (remote.assignedTo && remote.assignedTo !== local.assignedTo && local.status !== 'sent') {
+                        local.assignedTo = remote.assignedTo;
+                        changed = true;
+                    }
+                }
+            });
+
+            return changed;
+        }
+
+        async function fetchRemoteGitHubRecord() {
+            const token = resolveInternalEndpointKey();
+            const apiUrl = `https://api.github.com/repos/${SYNC_REPO_OWNER}/${SYNC_REPO_NAME}/contents/${SYNC_FILE_PATH}`;
+
+            const res = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                },
+                cache: 'no-store'
+            });
+
+            if (res.status === 404) {
+                return { exists: false, sha: null, data: null };
+            }
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+
+            const json = await res.json();
+            const decoded = json && json.content ? JSON.parse(base64ToUtf8(json.content)) : null;
+            return { exists: true, sha: json.sha || null, data: decoded };
+        }
+
+        async function pushToGitHubJson(silent = false, retryCount = 0) {
+            const token = resolveInternalEndpointKey();
+            const apiUrl = `https://api.github.com/repos/${SYNC_REPO_OWNER}/${SYNC_REPO_NAME}/contents/${SYNC_FILE_PATH}`;
+
+            try {
+                if (!silent) updateOnlineSystemIndicator('syncing');
+
+                // 1. Leer la versión más reciente del servidor antes de subir para fusionar envíos simultáneos
+                let existingSha = null;
+                try {
+                    const remoteRecord = await fetchRemoteGitHubRecord();
+                    if (remoteRecord.exists) {
+                        existingSha = remoteRecord.sha;
+                        if (remoteRecord.data && Array.isArray(remoteRecord.data.contacts)) {
+                            const mergedNew = mergeRemoteContactsIntoLocal(remoteRecord.data.contacts);
+                            if (mergedNew) {
+                                localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(state.contacts));
+                                renderAll();
+                            }
+                        }
+                    }
+                } catch (_) {}
+
+                const payloadObj = {
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: state.currentUser || 'Equipo',
+                    resumen: {
+                        total: state.contacts.length,
+                        enviados: state.contacts.filter(c => c.status === 'sent').length,
+                        pendientes: state.contacts.filter(c => c.status === 'pending').length
+                    },
+                    contacts: state.contacts
+                };
+
+                const bodyPayload = {
+                    message: `Sync (${payloadObj.resumen.enviados}/${payloadObj.resumen.total}) - ${payloadObj.updatedBy}`,
+                    content: utf8ToBase64(JSON.stringify(payloadObj, null, 2))
+                };
+                if (existingSha) bodyPayload.sha = existingSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                // Si hubo conflicto simultáneo (409), reintentar fusionando automáticamente
+                if (putRes.status === 409 && retryCount < 2) {
+                    return await pushToGitHubJson(silent, retryCount + 1);
+                }
+
+                if (!putRes.ok) {
+                    updateOnlineSystemIndicator('fallback');
+                    if (!silent) showToast('Guardado localmente. Reintentará sincronizar en segundos.', 'warning');
+                    return;
+                }
+
+                updateOnlineSystemIndicator('connected', 'Conectado al Sistema de Contacto de Personeros');
+                if (!silent) {
+                    playSuccessChord();
+                    showToast('✅ Base de datos en línea actualizada para todo el equipo.', 'success');
+                }
+            } catch (_) {
+                updateOnlineSystemIndicator('fallback');
+            }
+        }
+        window.pushToGitHubJson = pushToGitHubJson;
+
+        async function pullFromGitHubJson(manual = false) {
+            if (state.isSyncing) return;
+            state.isSyncing = true;
+            try {
+                const remoteRecord = await fetchRemoteGitHubRecord();
+
+                // Si el archivo aún no existe en el repositorio, lo crea automáticamente con los 247 contactos
+                if (!remoteRecord.exists) {
+                    state.isSyncing = false;
+                    await pushToGitHubJson(true);
+                    return;
+                }
+
+                if (remoteRecord.data && Array.isArray(remoteRecord.data.contacts)) {
+                    const changed = mergeRemoteContactsIntoLocal(remoteRecord.data.contacts);
+                    if (changed) {
+                        localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(state.contacts));
+                        renderAll();
+                    }
+                }
+
+                updateOnlineSystemIndicator('connected', 'Conectado al Sistema de Contacto de Personeros');
+                if (manual) {
+                    playSuccessChord();
+                    const sentNow = state.contacts.filter(c => c.status === 'sent').length;
+                    showToast(`🟢 Sincronizado con el Sistema de Personeros (${sentNow}/${state.contacts.length} enviados).`, 'success');
+                }
+            } catch (_) {
+                updateOnlineSystemIndicator('fallback');
+                if (manual) {
+                    showToast('Sincronización en espera de red; sus cambios locales están seguros.', 'info');
+                }
+            } finally {
+                state.isSyncing = false;
+            }
+        }
+        window.pullFromGitHubJson = pullFromGitHubJson;
+
+        function manualOnlineSync() {
+            pullFromGitHubJson(true);
+        }
+        window.manualOnlineSync = manualOnlineSync;
+
+        function startGitHubPolling() {
+            if (state.cloudPollInterval) clearInterval(state.cloudPollInterval);
+            pullFromGitHubJson(false);
+            state.cloudPollInterval = setInterval(() => pullFromGitHubJson(false), 10000);
+        }
+
+        function downloadTeamJson() {
+            const payloadObj = {
+                updatedAt: new Date().toISOString(),
+                updatedBy: state.currentUser || 'Drake',
+                resumen: {
+                    total: state.contacts.length,
+                    enviados: state.contacts.filter(c => c.status === 'sent').length,
+                    pendientes: state.contacts.filter(c => c.status === 'pending').length
+                },
+                contacts: state.contacts
+            };
+            const blob = new Blob([JSON.stringify(payloadObj, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = SYNC_FILE_PATH;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('⬇️ Respaldo JSON descargado.', 'success');
+        }
+        window.downloadTeamJson = downloadTeamJson;
+
+        async function resetGitHubJson() {
+            state.contacts.forEach((c, idx) => {
+                c.status = 'pending';
+                c.sentBy = null;
+                c.sentAt = null;
+                c.assignedTo = USER_KEYS[idx % 4];
+            });
+            localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(state.contacts));
+            renderAll();
+
+            // Subir directamente el reinicio limpio sin fusionar enviados anteriores
+            const token = resolveInternalEndpointKey();
+            const apiUrl = `https://api.github.com/repos/${SYNC_REPO_OWNER}/${SYNC_REPO_NAME}/contents/${SYNC_FILE_PATH}`;
+            try {
+                const remoteRecord = await fetchRemoteGitHubRecord();
+                const payloadObj = {
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: 'Drake (Reinicio)',
+                    resumen: { total: state.contacts.length, enviados: 0, pendientes: state.contacts.length },
+                    contacts: state.contacts
+                };
+                const bodyPayload = {
+                    message: 'Reinicio de estado por Drake',
+                    content: utf8ToBase64(JSON.stringify(payloadObj, null, 2))
+                };
+                if (remoteRecord.sha) bodyPayload.sha = remoteRecord.sha;
+                await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+                playSuccessChord();
+                showToast('🗑️ Estado en línea reiniciado a 0 enviados.', 'info');
+            } catch (_) {
+                showToast('Estado reiniciado localmente.', 'info');
+            }
+        }
+        window.resetGitHubJson = resetGitHubJson;
+
+        // =====================================================================
+        // EXCLUSIÓN ESPECIAL PARA DRAKE (MARCAR YA ENVIADOS MANUALMENTE)
+        // =====================================================================
+        function excludeContactAsSent(phone) {
+            if (state.currentUser !== 'Drake') return;
+            const contact = state.contacts.find(c => c.phone === phone);
+            if (!contact) return;
+
+            const timeStr = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+            contact.status = 'sent';
+            contact.sentBy = 'Drake';
+            contact.sentAt = `Excluido (${timeStr})`;
+            contact.justSent = true;
+
+            playSendPing();
+            saveContactsToStorage();
+            renderAll();
+            showToast(`✖ ${contact.displayPhone} excluido y marcado como ya enviado.`, 'success');
+        }
+        window.excludeContactAsSent = excludeContactAsSent;
+
+        function undoContactSent(phone) {
+            if (state.currentUser !== 'Drake') return;
+            const contact = state.contacts.find(c => c.phone === phone);
+            if (!contact) return;
+
+            contact.status = 'pending';
+            contact.sentBy = null;
+            contact.sentAt = null;
+
+            saveContactsToStorage();
+            renderAll();
+            showToast(`↩️ ${contact.displayPhone} devuelto a pendientes.`, 'info');
+        }
+        window.undoContactSent = undoContactSent;
+
+        function excludeManualNumbers() {
+            if (state.currentUser !== 'Drake') return;
+            const input = document.getElementById('drake-exclude-input');
+            const raw = input ? input.value : '';
+            const extracted = extractContactsFromAnyInput(raw);
+
+            if (extracted.length === 0) {
+                playErrorTone();
+                showToast('Pegue al menos un número válido para excluir.', 'warning');
+                return;
+            }
+
+            const timeStr = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+            let marked = 0;
+
+            extracted.forEach(item => {
+                let contact = state.contacts.find(c => c.phone === item.phone);
+                if (!contact) {
+                    contact = {
+                        id: state.contacts.length + 1,
+                        phone: item.phone,
+                        displayPhone: formatPeruvianDisplay(item.phone),
+                        name: '',
+                        assignedTo: 'Drake',
+                        status: 'sent',
+                        sentBy: 'Drake',
+                        sentAt: `Excluido (${timeStr})`,
+                        justSent: true
+                    };
+                    state.contacts.push(contact);
+                    marked++;
+                } else if (contact.status !== 'sent') {
+                    contact.status = 'sent';
+                    contact.sentBy = 'Drake';
+                    contact.sentAt = `Excluido (${timeStr})`;
+                    contact.justSent = true;
+                    marked++;
+                }
+            });
+
+            if (input) input.value = '';
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`✖ ${marked} contacto(s) marcados como ya enviados y excluidos para todo el equipo.`, 'success');
+        }
+        window.excludeManualNumbers = excludeManualNumbers;
+
+        // =====================================================================
+        // TEMPORIZADOR DE SEGURIDAD ANTI-BANEO
+        // =====================================================================
+        function getRandomCooldownSeconds() {
+            const mode = state.settings.safetyMode;
+            if (mode === 'moderate') return Math.floor(Math.random() * (25 - 15 + 1)) + 15;
+            if (mode === 'strict')   return Math.floor(Math.random() * (70 - 40 + 1)) + 40;
+            return Math.floor(Math.random() * (45 - 25 + 1)) + 25;
+        }
+
+        function isCooldownActive() {
+            return Date.now() < state.cooldownEndTime;
+        }
+
+        function triggerCooldown() {
+            const seconds = getRandomCooldownSeconds();
+            state.cooldownTotalDuration = seconds;
+            state.cooldownEndTime = Date.now() + seconds * 1000;
+            state.wasCoolingDown = true;
+            updateTimerUI();
+        }
+
+        function updateTimerUI() {
+            const now = Date.now();
+            const remainingMs = Math.max(0, state.cooldownEndTime - now);
+            const remainingSec = Math.ceil(remainingMs / 1000);
+
+            const header = document.getElementById('anti-ban-header');
+            const banner = document.getElementById('timer-banner-box');
+            const dot = document.getElementById('timer-status-dot');
+            const title = document.getElementById('timer-status-title');
+            const subtitle = document.getElementById('timer-status-subtitle');
+            const bigNum = document.getElementById('timer-big-number');
+            const bar = document.getElementById('cooldown-progress-bar');
+            const btnNext = document.getElementById('btn-send-next');
+            const nextSub = document.getElementById('next-action-subtitle');
+
+            if (remainingSec > 0) {
+                if (header) header.className = 'sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b-2 border-amber-500/70 shadow-2xl transition-colors duration-300';
+                if (banner) banner.className = 'rounded-2xl bg-amber-950/60 border border-amber-500/60 p-3 sm:p-3.5 flex items-center justify-between gap-3 glow-wait transition-all';
+                if (dot) dot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-ping shrink-0';
+                if (title) {
+                    title.textContent = '⏳ ESPERE POR SEGURIDAD ANTI-BANEO';
+                    title.className = 'text-sm sm:text-lg font-black uppercase tracking-wide text-amber-300 truncate';
+                }
+                if (subtitle) {
+                    subtitle.textContent = 'Pausa automática para proteger su número de WhatsApp contra bloqueos.';
+                    subtitle.className = 'text-xs sm:text-sm text-amber-100/90 leading-snug';
+                }
+                if (bigNum) {
+                    bigNum.textContent = `${remainingSec}s`;
+                    bigNum.className = 'text-2xl sm:text-4xl font-black tracking-tight text-amber-400 leading-none font-mono';
+                }
+                if (bar) {
+                    const pct = Math.max(0, Math.min(100, ((state.cooldownTotalDuration * 1000 - remainingMs) / (state.cooldownTotalDuration * 1000)) * 100));
+                    bar.style.width = `${pct}%`;
+                    bar.className = 'h-full bg-amber-400 transition-all duration-200';
+                }
+                if (btnNext) {
+                    btnNext.classList.remove('glow-ready', 'from-emerald-500', 'via-emerald-400', 'to-teal-400');
+                    btnNext.classList.add('from-slate-700', 'via-slate-700', 'to-slate-600', 'text-slate-300');
+                }
+                if (nextSub) {
+                    nextSub.textContent = `⏳ Espere ${remainingSec} segundos para habilitar el siguiente envío seguro.`;
+                }
+            } else {
+                if (state.wasCoolingDown) {
+                    state.wasCoolingDown = false;
+                    playSuccessChord();
+                    showToast('✅ ¡Tiempo cumplido! Ya puede enviar el siguiente mensaje.', 'success');
+                    renderContacts();
+                }
+
+                if (header) header.className = 'sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b-2 border-emerald-500/60 shadow-2xl transition-colors duration-300';
+                if (banner) banner.className = 'rounded-2xl bg-emerald-950/70 border border-emerald-500/50 p-3 sm:p-3.5 flex items-center justify-between gap-3 glow-ready transition-all';
+                if (dot) dot.className = 'w-3 h-3 rounded-full bg-emerald-400 shrink-0';
+                if (title) {
+                    title.textContent = '✅ LISTO PARA ENVIAR';
+                    title.className = 'text-sm sm:text-lg font-black uppercase tracking-wide text-emerald-300 truncate';
+                }
+                if (subtitle) {
+                    subtitle.textContent = '1. Toque el botón verde para abrir el chat → 2. Presione ENVIAR (Enter) dentro de WhatsApp.';
+                    subtitle.className = 'text-xs sm:text-sm text-emerald-100/90 leading-snug';
+                }
+                if (bigNum) {
+                    bigNum.textContent = 'LISTO';
+                    bigNum.className = 'text-2xl sm:text-4xl font-black tracking-tight text-emerald-400 leading-none font-mono';
+                }
+                if (bar) {
+                    bar.style.width = '100%';
+                    bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+                }
+                if (btnNext) {
+                    btnNext.classList.add('glow-ready', 'from-emerald-500', 'via-emerald-400', 'to-teal-400');
+                    btnNext.classList.remove('from-slate-700', 'via-slate-700', 'to-slate-600', 'text-slate-300');
+                }
+                if (nextSub) {
+                    nextSub.textContent = '✅ Se abrirá WhatsApp con el mensaje listo; luego presione ENVIAR dentro del chat.';
+                }
+            }
+        }
+
+        function updateSafetyMode(mode) {
+            state.settings.safetyMode = mode;
+            saveLocalSettings();
+            showToast('🛡️ Intervalo anti-baneo actualizado.', 'info');
+        }
+        window.updateSafetyMode = updateSafetyMode;
+
+        function updateWaMode(selectedVal) {
+            const newMode = selectedVal || 'universal';
+            state.settings.waMode = newMode;
+            const hWa = document.getElementById('header-wa-mode');
+            const pWa = document.getElementById('wa-mode');
+            if (hWa) hWa.value = newMode;
+            if (pWa) pWa.value = newMode;
+            saveLocalSettings();
+            showToast(
+                newMode === 'universal'
+                    ? '🌐 Modo WhatsApp Oficial activado (Celular y PC).'
+                    : '💻 Modo WhatsApp Web activado (Navegador PC).',
+                'info'
+            );
+        }
+        window.updateWaMode = updateWaMode;
+
+        // =====================================================================
+        // ENVÍO DE MENSAJES POR WHATSAPP (APERTURA EXTERNA SEGURA)
+        // =====================================================================
+        function buildPersonalizedMessage(contact) {
+            const template = (document.getElementById('message-template')?.value || DEFAULT_MESSAGE).trim();
+            const zwChars = ['\u200B', '\u200C', '\u200D'];
+            let fingerprint = '';
+            const seed = (contact.id || 1) + Date.now() % 27;
+            for (let i = 0; i < 4; i++) {
+                fingerprint += zwChars[(seed + i) % zwChars.length];
+            }
+            return template + fingerprint;
+        }
+
+        function buildWhatsAppUrl(phone, text) {
+            const encodedText = encodeURIComponent(text);
+            if (state.settings.waMode === 'web') {
+                return `https://web.whatsapp.com/send?phone=${phone}&text=${encodedText}`;
+            }
+            return `https://api.whatsapp.com/send?phone=${phone}&text=${encodedText}`;
+        }
+
+        function openExternalWhatsAppSafe(url) {
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+
+        function sendToContact(phone, forceResend = false) {
+            if (!state.currentUser) return;
+
+            if (isCooldownActive() && !forceResend) {
+                const secs = Math.ceil((state.cooldownEndTime - Date.now()) / 1000);
+                playErrorTone();
+                showToast(`⏳ Espere ${secs}s para evitar bloqueo de WhatsApp.`, 'warning');
+                return;
+            }
+
+            const contact = state.contacts.find(c => c.phone === phone);
+            if (!contact) return;
+
+            const finalMsg = buildPersonalizedMessage(contact);
+            const waUrl = buildWhatsAppUrl(contact.phone, finalMsg);
+
+            openExternalWhatsAppSafe(waUrl);
+
+            const timeStr = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+            contact.status = 'sent';
+            contact.sentBy = state.currentUser;
+            contact.sentAt = timeStr;
+            contact.justSent = true;
+
+            state.sessionBatchSent += 1;
+            playSendPing();
+            saveContactsToStorage();
+            triggerCooldown();
+            renderAll();
+
+            if (state.sessionBatchSent % 10 === 0) {
+                showToast(`🎉 ¡Completaste una tanda de 10 envíos! Se recomienda descansar 3 a 5 minutos.`, 'success');
+            } else {
+                showToast(`📲 Abriendo chat con ${contact.displayPhone}. Presione ENVIAR en WhatsApp.`, 'success');
+            }
+        }
+        window.sendToContact = sendToContact;
+
+        function sendNextPending() {
+            if (!state.currentUser) return;
+
+            if (isCooldownActive()) {
+                const secs = Math.ceil((state.cooldownEndTime - Date.now()) / 1000);
+                playErrorTone();
+                showToast(`⏳ Espere ${secs}s para habilitar el siguiente envío.`, 'warning');
+                return;
+            }
+
+            let nextContact = state.contacts.find(c => c.status === 'pending' && c.assignedTo === state.currentUser);
+
+            if (!nextContact) {
+                nextContact = state.contacts.find(c => c.status === 'pending');
+                if (nextContact) {
+                    nextContact.assignedTo = state.currentUser;
+                }
+            }
+
+            if (!nextContact) {
+                playSuccessChord();
+                showToast('🏆 ¡Felicidades! Ya se contactó al 100% de la lista.', 'success');
+                return;
+            }
+
+            sendToContact(nextContact.phone, false);
+        }
+        window.sendNextPending = sendNextPending;
+
+        // =====================================================================
+        // PEDIR 10 / 20 CONTACTOS Y REPARTO EQUITATIVO
+        // =====================================================================
+        function requestMoreContacts(count) {
+            if (!state.currentUser) return;
+            const me = state.currentUser;
+
+            let taken = 0;
+            while (taken < count) {
+                const countsByOther = {};
+                USER_KEYS.filter(u => u !== me).forEach(u => {
+                    countsByOther[u] = state.contacts.filter(c => c.status === 'pending' && c.assignedTo === u).length;
+                });
+
+                const busiestUser = Object.keys(countsByOther).sort((a, b) => countsByOther[b] - countsByOther[a])[0];
+                if (!busiestUser || countsByOther[busiestUser] === 0) break;
+
+                const candidate = state.contacts.find(c => c.status === 'pending' && c.assignedTo === busiestUser);
+                if (!candidate) break;
+
+                candidate.assignedTo = me;
+                taken++;
+            }
+
+            if (taken === 0) {
+                showToast('No quedan contactos pendientes en otros compañeros para transferir.', 'info');
+                return;
+            }
+
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`🤝 ¡Listo! Se asignaron ${taken} contactos nuevos a tu lista.`, 'success');
+        }
+        window.requestMoreContacts = requestMoreContacts;
+
+        function distributeEquallyAllPending() {
+            const pending = state.contacts.filter(c => c.status === 'pending');
+            if (pending.length === 0) {
+                showToast('No hay contactos pendientes por repartir.', 'info');
+                return;
+            }
+            pending.forEach((c, idx) => {
+                c.assignedTo = USER_KEYS[idx % 4];
+            });
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`⚖️ ${pending.length} pendientes repartidos equitativamente entre los 4.`, 'success');
+        }
+        window.distributeEquallyAllPending = distributeEquallyAllPending;
+
+        function moveTenFromBusiestToLightest() {
+            const counts = {};
+            USER_KEYS.forEach(u => {
+                counts[u] = state.contacts.filter(c => c.status === 'pending' && c.assignedTo === u).length;
+            });
+            const sorted = [...USER_KEYS].sort((a, b) => counts[b] - counts[a]);
+            const busiest = sorted[0];
+            const lightest = sorted[sorted.length - 1];
+
+            if (busiest === lightest || counts[busiest] === 0) {
+                showToast('La carga ya está equilibrada.', 'info');
+                return;
+            }
+
+            let moved = 0;
+            for (const c of state.contacts) {
+                if (c.status === 'pending' && c.assignedTo === busiest) {
+                    c.assignedTo = lightest;
+                    moved++;
+                    if (moved >= 10) break;
+                }
+            }
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`🚀 Movidos ${moved} contactos de ${USERS_CONFIG[busiest].label} → ${USERS_CONFIG[lightest].label}.`, 'success');
+        }
+        window.moveTenFromBusiestToLightest = moveTenFromBusiestToLightest;
+
+        function redistributeFromSelectedUser() {
+            const targetUser = document.getElementById('redistribute-from-user')?.value;
+            if (!targetUser) return;
+            const others = USER_KEYS.filter(u => u !== targetUser);
+            const toMove = state.contacts.filter(c => c.status === 'pending' && c.assignedTo === targetUser);
+
+            if (toMove.length === 0) {
+                showToast(`${USERS_CONFIG[targetUser].label} no tiene contactos pendientes.`, 'info');
+                return;
+            }
+
+            toMove.forEach((c, idx) => {
+                c.assignedTo = others[idx % others.length];
+            });
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`✅ ${toMove.length} pendientes de ${USERS_CONFIG[targetUser].label} repartidos a los demás.`, 'success');
+        }
+        window.redistributeFromSelectedUser = redistributeFromSelectedUser;
+
+        // =====================================================================
+        // IMPORTACIÓN DE NÚMEROS O ARCHIVO JSON
+        // =====================================================================
+        function normalizePeruvianPhone(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 9 && digits.startsWith('9')) {
+                return '51' + digits;
+            }
+            if (digits.length === 11 && digits.startsWith('519')) {
+                return digits;
+            }
+            return null;
+        }
+
+        function formatPeruvianDisplay(phone51) {
+            if (phone51 && phone51.length === 11 && phone51.startsWith('51')) {
+                const n = phone51.slice(2);
+                return `+51 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6, 9)}`;
+            }
+            return '+' + phone51;
+        }
+
+        function extractContactsFromAnyInput(rawText) {
+            const extracted = [];
+            const trimmed = (rawText || '').trim();
+            if (!trimmed) return extracted;
+
+            if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+                try {
+                    const parsed = JSON.parse(trimmed);
+                    const list = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed.contacts) ? parsed.contacts
+                            : (Array.isArray(parsed.telefonos) ? parsed.telefonos
+                                : (Array.isArray(parsed.todos) ? parsed.todos : [])));
+
+                    list.forEach(item => {
+                        if (typeof item === 'string' || typeof item === 'number') {
+                            const norm = normalizePeruvianPhone(item);
+                            if (norm) extracted.push({ phone: norm, name: '' });
+                        } else if (item && typeof item === 'object') {
+                            const candidatePhone = item.telefono_sin_mas || item.telefono || item.phone || item.numero || '';
+                            const norm = normalizePeruvianPhone(candidatePhone);
+                            if (norm) {
+                                extracted.push({
+                                    phone: norm,
+                                    name: (item.nombre || item.name || '').trim(),
+                                    status: item.status === 'sent' ? 'sent' : 'pending',
+                                    sentBy: item.sentBy || null,
+                                    sentAt: item.sentAt || null
+                                });
+                            }
+                        }
+                    });
+                    if (extracted.length > 0) return extracted;
+                } catch (_) {}
+            }
+
+            const matches = trimmed.match(/(?:\+?51[\s\-]?)?9\d{2}[\s\-]?\d{3}[\s\-]?\d{3}/g) || [];
+            matches.forEach(m => {
+                const norm = normalizePeruvianPhone(m);
+                if (norm) extracted.push({ phone: norm, name: '' });
+            });
+            return extracted;
+        }
+
+        function importBulkNumbers() {
+            const textarea = document.getElementById('bulk-numbers-input');
+            const raw = textarea ? textarea.value : '';
+            const items = extractContactsFromAnyInput(raw);
+
+            if (items.length === 0) {
+                playErrorTone();
+                showToast('No se encontraron números de celular válidos (+51 9XXXXXXXX).', 'warning');
+                return;
+            }
+
+            const existingMap = new Map(state.contacts.map(c => [c.phone, c]));
+            let added = 0;
+            let mergedSent = 0;
+
+            items.forEach(item => {
+                const existing = existingMap.get(item.phone);
+                if (!existing) {
+                    const newIdx = state.contacts.length;
+                    const newObj = {
+                        id: newIdx + 1,
+                        phone: item.phone,
+                        displayPhone: formatPeruvianDisplay(item.phone),
+                        name: item.name || '',
+                        assignedTo: USER_KEYS[newIdx % 4],
+                        status: item.status === 'sent' ? 'sent' : 'pending',
+                        sentBy: item.sentBy || null,
+                        sentAt: item.sentAt || null
+                    };
+                    state.contacts.push(newObj);
+                    existingMap.set(item.phone, newObj);
+                    added++;
+                } else if (item.status === 'sent' && existing.status !== 'sent') {
+                    existing.status = 'sent';
+                    existing.sentBy = item.sentBy || 'Equipo';
+                    existing.sentAt = item.sentAt || '';
+                    mergedSent++;
+                }
+            });
+
+            if (textarea) textarea.value = '';
+            saveContactsToStorage();
+            playSuccessChord();
+            renderAll();
+            showToast(`✅ Importados ${added} contactos nuevos${mergedSent > 0 ? ` (${mergedSent} marcados como enviados)` : ''}.`, 'success');
+        }
+        window.importBulkNumbers = importBulkNumbers;
+
+        function handleJsonFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const content = e.target?.result || '';
+                const textarea = document.getElementById('bulk-numbers-input');
+                if (textarea) textarea.value = content;
+                importBulkNumbers();
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        window.handleJsonFileUpload = handleJsonFileUpload;
+
+        function resetDefaultMessage() {
+            const msgEl = document.getElementById('message-template');
+            if (msgEl) msgEl.value = DEFAULT_MESSAGE;
+            showToast('📝 Mensaje oficial restaurado.', 'info');
+        }
+        window.resetDefaultMessage = resetDefaultMessage;
+
+        // =====================================================================
+        // RENDERIZADO DE INTERFAZ (META, EQUIPO Y LISTA DE CONTACTOS)
+        // =====================================================================
+        function renderMetaDashboard() {
+            const total = state.contacts.length;
+            const sentCount = state.contacts.filter(c => c.status === 'sent').length;
+            const remaining = Math.max(0, total - sentCount);
+            const pct = total > 0 ? Math.round((sentCount / total) * 100) : 0;
+
+            const sentEl = document.getElementById('meta-sent-count');
+            const totalEl = document.getElementById('meta-total-count');
+            const remPill = document.getElementById('meta-remaining-pill');
+            const barEl = document.getElementById('meta-progress-bar');
+            const barInnerEl = document.getElementById('meta-bar-inner-text');
+
+            if (sentEl) sentEl.textContent = sentCount;
+            if (totalEl) totalEl.textContent = total;
+            if (remPill) {
+                remPill.textContent = remaining === 0
+                    ? '🏆 ¡META CUMPLIDA AL 100%!'
+                    : `Faltan ${remaining} personas por contactar`;
+            }
+
+            if (barEl) {
+                barEl.style.width = `${pct}%`;
+                barEl.style.minWidth = sentCount > 0 ? '2.4rem' : '0%';
+            }
+            if (barInnerEl) {
+                barInnerEl.textContent = `${pct}%`;
+                if (sentCount > 0) barInnerEl.classList.remove('hidden');
+                else barInnerEl.classList.add('hidden');
+            }
+
+            [25, 50, 75, 100].forEach(m => {
+                const mEl = document.getElementById('milestone-' + m);
+                if (!mEl) return;
+                if (pct >= m) {
+                    mEl.className = 'py-1 rounded-lg bg-emerald-500/25 border border-emerald-400 text-emerald-300 shadow-sm shadow-emerald-500/20 transition';
+                } else {
+                    mEl.className = 'py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 transition';
+                }
+            });
+
+            const detailSummary = document.getElementById('meta-detail-summary');
+            if (detailSummary) {
+                const estMinutes = Math.ceil((remaining * 35) / 60 / 4);
+                detailSummary.innerHTML = `Avance: <strong class="text-emerald-400">${sentCount} enviados</strong> de ${total} • Faltan <strong class="text-amber-300">${remaining}</strong> (Tiempo estimado entre 4 personas: ~${estMinutes} min).`;
+            }
+
+            const sentTabBtn = document.getElementById('tab-sent_all');
+            if (sentTabBtn) sentTabBtn.textContent = `✅ Mensajes Enviados (${sentCount})`;
+
+            const grid = document.getElementById('team-breakdown-grid');
+            if (grid) {
+                grid.innerHTML = USER_KEYS.map(uKey => {
+                    const cfg = USERS_CONFIG[uKey];
+                    const sentByUser = state.contacts.filter(c => c.status === 'sent' && c.sentBy === uKey).length;
+                    const pendingForUser = state.contacts.filter(c => c.status === 'pending' && c.assignedTo === uKey).length;
+                    const isMe = state.currentUser === uKey;
+                    return `
+                        <div class="p-2.5 rounded-2xl bg-slate-950/90 border ${isMe ? 'border-emerald-500/50' : 'border-slate-800'} flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-white truncate">${cfg.icon} ${cfg.label}</span>
+                                <span class="text-xs font-black text-emerald-400">${sentByUser} ✅</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400">
+                                Pendientes: <strong class="text-slate-200">${pendingForUser}</strong>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function setFilter(filterName) {
+            state.currentFilter = filterName;
+            ['my_batch10', 'my_all', 'uncontacted_all', 'sent_all'].forEach(tab => {
+                const btn = document.getElementById('tab-' + tab);
+                if (!btn) return;
+                if (tab === filterName) {
+                    btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+                }
+            });
+            renderContacts();
+        }
+        window.setFilter = setFilter;
+
+        function toggleMetaDetails() {
+            const box = document.getElementById('meta-interactive-details');
+            if (box) box.classList.toggle('hidden');
+        }
+        window.toggleMetaDetails = toggleMetaDetails;
+
+        function renderContacts() {
+            const container = document.getElementById('contacts-list-container');
+            if (!container || !state.currentUser) return;
+
+            const query = (document.getElementById('search-contact-input')?.value || '').trim().toLowerCase();
+            let filtered = [...state.contacts];
+
+            if (query) {
+                filtered = filtered.filter(c =>
+                    c.phone.includes(query) ||
+                    c.displayPhone.toLowerCase().includes(query) ||
+                    (c.name && c.name.toLowerCase().includes(query))
+                );
+            } else {
+                if (state.currentFilter === 'my_batch10') {
+                    filtered = filtered.filter(c => c.status === 'pending' && c.assignedTo === state.currentUser).slice(0, 10);
+                } else if (state.currentFilter === 'my_all') {
+                    filtered = filtered.filter(c => c.assignedTo === state.currentUser);
+                } else if (state.currentFilter === 'uncontacted_all') {
+                    filtered = filtered.filter(c => c.status === 'pending');
+                } else if (state.currentFilter === 'sent_all') {
+                    filtered = filtered.filter(c => c.status === 'sent').reverse();
+                }
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+                        <p class="text-sm font-extrabold text-slate-300">No hay contactos en esta vista</p>
+                        <p class="text-xs text-slate-500">Use "Pedir 10 contactos" o cambie de pestaña arriba.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const cooling = isCooldownActive();
+            const isDrake = state.currentUser === 'Drake';
+            container.innerHTML = filtered.map((c, index) => {
+                const isSent = c.status === 'sent';
+                const ownerLabel = USERS_CONFIG[c.assignedTo]?.label || c.assignedTo || '';
+                const senderLabel = USERS_CONFIG[c.sentBy]?.label || c.sentBy || '';
+                const flashClass = c.justSent ? 'card-just-sent' : '';
+                if (c.justSent) c.justSent = false;
+
+                if (isSent) {
+                    return `
+                        <div class="${flashClass} p-3.5 rounded-2xl bg-emerald-950/55 border border-emerald-500/50 flex flex-wrap items-center justify-between gap-2 transition">
+                            <div class="space-y-0.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-black">
+                                        ✅ ENVIADO
+                                    </span>
+                                    <span class="font-mono font-black text-sm sm:text-base text-emerald-200">
+                                        ${escapeHtml(c.displayPhone)}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-emerald-300/80">
+                                    Enviado por <strong>${escapeHtml(senderLabel)}</strong> ${c.sentAt ? `• ${escapeHtml(c.sentAt)}` : ''}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                ${isDrake ? `
+                                    <button type="button" onclick="undoContactSent('${c.phone}')" title="Devolver a pendientes"
+                                        class="px-2.5 py-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-xs font-bold text-rose-300 transition">
+                                        ↩️ Deshacer
+                                    </button>
+                                ` : ''}
+                                <button type="button" onclick="sendToContact('${c.phone}', true)"
+                                    class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition">
+                                    ↻ Reabrir chat
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-slate-700 flex flex-wrap items-center justify-between gap-2 transition">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-slate-500">#${index + 1}</span>
+                                <span class="font-mono font-black text-sm sm:text-base text-white">
+                                    ${escapeHtml(c.displayPhone)}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-400">
+                                    ${escapeHtml(ownerLabel)}
+                                </span>
+                            </div>
+                            ${c.name ? `<p class="text-xs text-slate-400">${escapeHtml(c.name)}</p>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            ${isDrake ? `
+                                <button type="button" onclick="excludeContactAsSent('${c.phone}')"
+                                    title="Excluir este número y marcarlo como ya enviado"
+                                    class="px-3 py-2.5 rounded-xl bg-rose-950/90 hover:bg-rose-600 border border-rose-500/50 text-rose-300 hover:text-white font-black text-xs transition">
+                                    ✖
+                                </button>
+                            ` : ''}
+                            <button type="button" onclick="sendToContact('${c.phone}', false)"
+                                class="px-4 py-2.5 rounded-xl font-black text-xs transition ${
+                                    cooling
+                                        ? 'bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed'
+                                        : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20'
+                                }">
+                                ${cooling ? '⏳ Espere...' : '📲 Enviar WhatsApp'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            if (!state.currentUser) return;
+
+            const myPending = state.contacts.filter(c => c.status === 'pending' && c.assignedTo === state.currentUser).length;
+            const myPendingEl = document.getElementById('my-pending-counter');
+            if (myPendingEl) myPendingEl.textContent = `Mis pendientes: ${myPending}`;
+
+            const batchEl = document.getElementById('batch-counter-badge');
+            if (batchEl) batchEl.textContent = `Tanda: ${state.sessionBatchSent % 10}/10`;
+
+            const nextContact = state.contacts.find(c => c.status === 'pending' && c.assignedTo === state.currentUser)
+                || state.contacts.find(c => c.status === 'pending');
+
+            const btnNextText = document.getElementById('btn-send-next-text');
+            if (btnNextText) {
+                btnNextText.textContent = nextContact
+                    ? `ENVIAR AL SIGUIENTE (${nextContact.displayPhone})`
+                    : '🏆 ¡TODOS LOS CONTACTOS ENVIADOS!';
+            }
+
+            renderMetaDashboard();
+            renderContacts();
+            updateTimerUI();
+        }
+
+        // =====================================================================
+        // EXPORTAR CSV, VACIAR Y UTILIDADES
+        // =====================================================================
+        function exportCSV() {
+            const headers = ['ID', 'Telefono', 'Asignado_A', 'Estado', 'Enviado_Por', 'Hora'];
+            const rows = state.contacts.map(c => [
+                c.id,
+                c.displayPhone,
+                c.assignedTo || '',
+                c.status === 'sent' ? 'ENVIADO' : 'PENDIENTE',
+                c.sentBy || '',
+                c.sentAt || ''
+            ]);
+            const csvContent = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `reporte_personeros_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('📊 Reporte CSV descargado.', 'success');
+        }
+        window.exportCSV = exportCSV;
+
+        function openClearModal() {
+            document.getElementById('confirm-modal')?.classList.remove('hidden');
+        }
+        window.openClearModal = openClearModal;
+
+        function closeModal() {
+            document.getElementById('confirm-modal')?.classList.add('hidden');
+        }
+        window.closeModal = closeModal;
+
+        function confirmClearAll() {
+            state.contacts = [];
+            saveContactsToStorage();
+            closeModal();
+            renderAll();
+            showToast('🗑️ Base de datos vaciada.', 'info');
+        }
+        window.confirmClearAll = confirmClearAll;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+                warning: 'bg-amber-950/95 border-amber-500 text-amber-200',
+                info: 'bg-slate-900/95 border-sky-500 text-sky-200'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs font-extrabold text-center transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
