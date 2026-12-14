@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T01:50:36.040Z",
-  "updatedBy": "Mijjail",
+  "updatedAt": "2026-12-14T02:14:36.410Z",
+  "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 14,
-    "pendientes": 234
+    "enviados": 15,
+    "pendientes": 233
   },
   "contacts": [
     {
@@ -25,8 +25,7 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "08:50 p. m.",
-      "justSent": true
+      "sentAt": "08:50 p. m."
     },
     {
       "id": 3,
@@ -246,7 +245,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:35 p. m."
+      "sentAt": "07:35 p. m.",
+      "justSent": true
     },
     {
       "id": 25,
@@ -286,7 +286,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:12 p. m."
+      "sentAt": "08:12 p. m.",
+      "justSent": true
     },
     {
       "id": 29,
@@ -326,7 +327,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:28 p. m."
+      "sentAt": "08:28 p. m.",
+      "justSent": true
     },
     {
       "id": 33,
@@ -366,7 +368,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:29 p. m."
+      "sentAt": "08:29 p. m.",
+      "justSent": true
     },
     {
       "id": 37,
@@ -406,7 +409,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:46 p. m."
+      "sentAt": "08:46 p. m.",
+      "justSent": true
     },
     {
       "id": 41,
@@ -444,9 +448,10 @@
       "displayPhone": "+51 923 007 089",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "09:14 p. m.",
+      "justSent": true
     },
     {
       "id": 45,
