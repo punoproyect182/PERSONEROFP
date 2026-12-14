@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T00:35:48.405Z",
-  "updatedBy": "Armida",
+  "updatedAt": "2026-12-14T01:12:11.236Z",
+  "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 9,
-    "pendientes": 239
+    "enviados": 10,
+    "pendientes": 238
   },
   "contacts": [
     {
@@ -55,8 +55,7 @@
       "assignedTo": "Armida",
       "status": "sent",
       "sentBy": "Armida",
-      "sentAt": "07:25 p. m.",
-      "justSent": true
+      "sentAt": "07:25 p. m."
     },
     {
       "id": 6,
@@ -176,8 +175,7 @@
       "assignedTo": "Armida",
       "status": "sent",
       "sentBy": "Armida",
-      "sentAt": "07:35 p. m.",
-      "justSent": true
+      "sentAt": "07:35 p. m."
     },
     {
       "id": 18,
@@ -247,7 +245,8 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:35 p. m."
+      "sentAt": "07:35 p. m.",
+      "justSent": true
     },
     {
       "id": 25,
@@ -285,9 +284,10 @@
       "displayPhone": "+51 915 020 837",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "08:12 p. m.",
+      "justSent": true
     },
     {
       "id": 29,
