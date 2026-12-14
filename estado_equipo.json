@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T02:30:51.499Z",
+  "updatedAt": "2026-12-14T02:32:37.567Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 20,
-    "pendientes": 228
+    "enviados": 21,
+    "pendientes": 227
   },
   "contacts": [
     {
@@ -13,9 +13,10 @@
       "displayPhone": "+51 900 335 151",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "09:32 p. m.",
+      "justSent": true
     },
     {
       "id": 2,
