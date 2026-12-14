@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T02:27:00.274Z",
-  "updatedBy": "Drake",
+  "updatedAt": "2026-12-14T02:30:51.499Z",
+  "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 19,
-    "pendientes": 229
+    "enviados": 20,
+    "pendientes": 228
   },
   "contacts": [
     {
@@ -245,8 +245,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:35 p. m.",
-      "justSent": true
+      "sentAt": "07:35 p. m."
     },
     {
       "id": 25,
@@ -286,8 +285,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:12 p. m.",
-      "justSent": true
+      "sentAt": "08:12 p. m."
     },
     {
       "id": 29,
@@ -327,8 +325,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:28 p. m.",
-      "justSent": true
+      "sentAt": "08:28 p. m."
     },
     {
       "id": 33,
@@ -368,8 +365,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:29 p. m.",
-      "justSent": true
+      "sentAt": "08:29 p. m."
     },
     {
       "id": 37,
@@ -409,8 +405,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "08:46 p. m.",
-      "justSent": true
+      "sentAt": "08:46 p. m."
     },
     {
       "id": 41,
@@ -450,8 +445,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "09:14 p. m.",
-      "justSent": true
+      "sentAt": "09:14 p. m."
     },
     {
       "id": 45,
@@ -459,9 +453,10 @@
       "displayPhone": "+51 923 523 174",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "09:30 p. m.",
+      "justSent": true
     },
     {
       "id": 46,
@@ -491,8 +486,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "09:19 p. m.",
-      "justSent": true
+      "sentAt": "09:19 p. m."
     },
     {
       "id": 49,
@@ -532,8 +526,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "09:23 p. m.",
-      "justSent": true
+      "sentAt": "09:23 p. m."
     },
     {
       "id": 53,
@@ -573,8 +566,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "09:24 p. m.",
-      "justSent": true
+      "sentAt": "09:24 p. m."
     },
     {
       "id": 57,
@@ -614,8 +606,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "09:26 p. m.",
-      "justSent": true
+      "sentAt": "09:26 p. m."
     },
     {
       "id": 61,
