@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T00:16:30.276Z",
-  "updatedBy": "Drake",
+  "updatedAt": "2026-12-14T00:25:58.364Z",
+  "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 4,
-    "pendientes": 244
+    "enviados": 5,
+    "pendientes": 243
   },
   "contacts": [
     {
@@ -53,9 +53,10 @@
       "displayPhone": "+51 901 448 858",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "07:25 p. m.",
+      "justSent": true
     },
     {
       "id": 6,
@@ -2485,8 +2486,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (07:16 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (07:16 p. m.)"
     }
   ]
 }
