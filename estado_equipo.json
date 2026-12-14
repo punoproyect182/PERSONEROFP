@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T23:59:13.538Z",
+  "updatedAt": "2026-12-14T00:16:30.276Z",
   "updatedBy": "Drake",
   "resumen": {
-    "total": 247,
-    "enviados": 3,
+    "total": 248,
+    "enviados": 4,
     "pendientes": 244
   },
   "contacts": [
@@ -45,8 +45,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 5,
@@ -86,8 +85,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 9,
@@ -127,8 +125,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 13,
@@ -2479,6 +2476,17 @@
       "status": "pending",
       "sentBy": null,
       "sentAt": null
+    },
+    {
+      "id": 248,
+      "phone": "51986181756",
+      "displayPhone": "+51 986 181 756",
+      "name": "",
+      "assignedTo": "Drake",
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "Excluido (07:16 p. m.)",
+      "justSent": true
     }
   ]
 }
