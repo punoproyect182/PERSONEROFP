@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T00:35:10.422Z",
-  "updatedBy": "Drake",
+  "updatedAt": "2026-12-14T00:35:48.405Z",
+  "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 8,
-    "pendientes": 240
+    "enviados": 9,
+    "pendientes": 239
   },
   "contacts": [
     {
@@ -55,7 +55,8 @@
       "assignedTo": "Armida",
       "status": "sent",
       "sentBy": "Armida",
-      "sentAt": "07:25 p. m."
+      "sentAt": "07:25 p. m.",
+      "justSent": true
     },
     {
       "id": 6,
@@ -173,9 +174,10 @@
       "displayPhone": "+51 912 222 580",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "07:35 p. m.",
+      "justSent": true
     },
     {
       "id": 18,
@@ -245,8 +247,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:35 p. m.",
-      "justSent": true
+      "sentAt": "07:35 p. m."
     },
     {
       "id": 25,
