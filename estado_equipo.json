@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T00:28:15.333Z",
+  "updatedAt": "2026-12-14T00:35:10.422Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 7,
-    "pendientes": 241
+    "enviados": 8,
+    "pendientes": 240
   },
   "contacts": [
     {
@@ -45,8 +45,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 5,
@@ -86,8 +85,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 9,
@@ -127,8 +125,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "Excluido (06:59 p. m.)",
-      "justSent": true
+      "sentAt": "Excluido (06:59 p. m.)"
     },
     {
       "id": 13,
@@ -168,8 +165,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:27 p. m.",
-      "justSent": true
+      "sentAt": "07:27 p. m."
     },
     {
       "id": 17,
@@ -209,8 +205,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "07:28 p. m.",
-      "justSent": true
+      "sentAt": "07:28 p. m."
     },
     {
       "id": 21,
@@ -248,9 +243,10 @@
       "displayPhone": "+51 914 367 840",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "07:35 p. m.",
+      "justSent": true
     },
     {
       "id": 25,
