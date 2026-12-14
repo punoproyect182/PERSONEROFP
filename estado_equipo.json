@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T02:19:32.157Z",
+  "updatedAt": "2026-12-14T02:23:16.769Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 16,
-    "pendientes": 232
+    "enviados": 17,
+    "pendientes": 231
   },
   "contacts": [
     {
@@ -530,9 +530,10 @@
       "displayPhone": "+51 927 260 070",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "09:23 p. m.",
+      "justSent": true
     },
     {
       "id": 53,
