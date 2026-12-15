@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:38:40.866Z",
+  "updatedAt": "2026-12-15T21:40:48.317Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 133,
-    "pendientes": 115
+    "enviados": 134,
+    "pendientes": 114
   },
   "contacts": [
     {
@@ -1125,8 +1125,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "04:36 p. m.",
-      "justSent": true
+      "sentAt": "04:36 p. m."
     },
     {
       "id": 113,
@@ -1166,8 +1165,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "04:37 p. m.",
-      "justSent": true
+      "sentAt": "04:37 p. m."
     },
     {
       "id": 117,
@@ -1207,8 +1205,7 @@
       "assignedTo": "Drake",
       "status": "sent",
       "sentBy": "Drake",
-      "sentAt": "04:38 p. m.",
-      "justSent": true
+      "sentAt": "04:38 p. m."
     },
     {
       "id": 121,
@@ -1246,9 +1243,10 @@
       "displayPhone": "+51 951 265 321",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:40 p. m.",
+      "justSent": true
     },
     {
       "id": 125,
