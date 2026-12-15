@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:58:58.528Z",
+  "updatedAt": "2026-12-15T19:59:00.902Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 116,
-    "pendientes": 132
+    "enviados": 117,
+    "pendientes": 131
   },
   "contacts": [
     {
@@ -1241,9 +1241,10 @@
       "displayPhone": "+51 951 062 835",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:59 p. m.",
+      "justSent": true
     },
     {
       "id": 122,
