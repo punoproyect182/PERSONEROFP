@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:40:46.674Z",
+  "updatedAt": "2026-12-15T17:41:26.660Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 36,
-    "pendientes": 212
+    "enviados": 37,
+    "pendientes": 211
   },
   "contacts": [
     {
@@ -583,9 +583,10 @@
       "displayPhone": "+51 929 398 905",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:41 p. m.",
+      "justSent": true
     },
     {
       "id": 58,
