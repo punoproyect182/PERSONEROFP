@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:56:34.220Z",
+  "updatedAt": "2026-12-15T17:59:07.120Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 43,
-    "pendientes": 205
+    "enviados": 44,
+    "pendientes": 204
   },
   "contacts": [
     {
@@ -1071,9 +1071,10 @@
       "displayPhone": "+51 950 006 848",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:59 p. m.",
+      "justSent": true
     },
     {
       "id": 106,
