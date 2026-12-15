@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:37:31.783Z",
+  "updatedAt": "2026-12-15T19:38:20.647Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 99,
-    "pendientes": 149
+    "enviados": 100,
+    "pendientes": 148
   },
   "contacts": [
     {
@@ -1403,9 +1403,10 @@
       "displayPhone": "+51 951 751 027",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:38 p. m.",
+      "justSent": true
     },
     {
       "id": 138,
