@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T02:51:38.597Z",
+  "updatedAt": "2026-12-15T13:37:45.224Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 24,
-    "pendientes": 224
+    "enviados": 25,
+    "pendientes": 223
   },
   "contacts": [
     {
@@ -694,9 +694,10 @@
       "displayPhone": "+51 934 960 596",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "08:37 a. m.",
+      "justSent": true
     },
     {
       "id": 69,
