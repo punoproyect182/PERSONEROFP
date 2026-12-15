@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T13:40:53.315Z",
+  "updatedAt": "2026-12-15T13:42:12.724Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 26,
-    "pendientes": 222
+    "enviados": 27,
+    "pendientes": 221
   },
   "contacts": [
     {
@@ -817,9 +817,10 @@
       "displayPhone": "+51 939 892 850",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "08:42 a. m.",
+      "justSent": true
     },
     {
       "id": 81,
