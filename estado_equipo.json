@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:36:22.452Z",
+  "updatedAt": "2026-12-15T19:36:48.722Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 97,
-    "pendientes": 151
+    "enviados": 98,
+    "pendientes": 150
   },
   "contacts": [
     {
@@ -708,9 +708,10 @@
       "displayPhone": "+51 935 233 824",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:36 p. m.",
+      "justSent": true
     },
     {
       "id": 70,
