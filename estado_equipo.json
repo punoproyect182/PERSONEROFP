@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:34:04.954Z",
+  "updatedAt": "2026-12-15T17:34:42.892Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 30,
-    "pendientes": 218
+    "enviados": 31,
+    "pendientes": 217
   },
   "contacts": [
     {
@@ -618,9 +618,10 @@
       "displayPhone": "+51 931 372 134",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:34 p. m.",
+      "justSent": true
     },
     {
       "id": 62,
