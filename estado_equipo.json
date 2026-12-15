@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T18:41:51.426Z",
+  "updatedAt": "2026-12-15T18:42:59.389Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 76,
-    "pendientes": 172
+    "enviados": 77,
+    "pendientes": 171
   },
   "contacts": [
     {
@@ -801,9 +801,10 @@
       "displayPhone": "+51 938 653 453",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "01:42 p. m.",
+      "justSent": true
     },
     {
       "id": 79,
