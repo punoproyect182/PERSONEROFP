@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:54:16.828Z",
+  "updatedAt": "2026-12-15T19:54:52.604Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 110,
-    "pendientes": 138
+    "enviados": 111,
+    "pendientes": 137
   },
   "contacts": [
     {
@@ -2017,9 +2017,10 @@
       "displayPhone": "+51 976 076 097",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:54 p. m.",
+      "justSent": true
     },
     {
       "id": 198,
