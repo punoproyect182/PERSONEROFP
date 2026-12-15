@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:33:14.173Z",
+  "updatedAt": "2026-12-15T17:34:04.954Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 29,
-    "pendientes": 219
+    "enviados": 30,
+    "pendientes": 218
   },
   "contacts": [
     {
@@ -415,9 +415,10 @@
       "displayPhone": "+51 919 747 230",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:34 p. m.",
+      "justSent": true
     },
     {
       "id": 42,
