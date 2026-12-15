@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T18:25:46.260Z",
+  "updatedAt": "2026-12-15T18:27:05.501Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 65,
-    "pendientes": 183
+    "enviados": 66,
+    "pendientes": 182
   },
   "contacts": [
     {
@@ -350,9 +350,10 @@
       "displayPhone": "+51 916 742 834",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "01:27 p. m.",
+      "justSent": true
     },
     {
       "id": 35,
