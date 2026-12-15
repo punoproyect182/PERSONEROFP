@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T18:17:52.374Z",
+  "updatedAt": "2026-12-15T18:19:04.627Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 59,
-    "pendientes": 189
+    "enviados": 60,
+    "pendientes": 188
   },
   "contacts": [
     {
@@ -104,9 +104,10 @@
       "displayPhone": "+51 906 796 505",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "01:19 p. m.",
+      "justSent": true
     },
     {
       "id": 11,
