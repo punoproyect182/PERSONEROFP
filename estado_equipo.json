@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:38:37.936Z",
+  "updatedAt": "2026-12-15T17:40:46.674Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 35,
-    "pendientes": 213
+    "enviados": 36,
+    "pendientes": 212
   },
   "contacts": [
     {
@@ -256,9 +256,10 @@
       "displayPhone": "+51 914 595 663",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:40 p. m.",
+      "justSent": true
     },
     {
       "id": 26,
