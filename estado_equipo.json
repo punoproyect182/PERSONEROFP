@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:43:31.187Z",
+  "updatedAt": "2026-12-15T21:44:12.462Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 137,
-    "pendientes": 111
+    "enviados": 138,
+    "pendientes": 110
   },
   "contacts": [
     {
@@ -1407,9 +1407,10 @@
       "displayPhone": "+51 951 868 105",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:44 p. m.",
+      "justSent": true
     },
     {
       "id": 141,
