@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:53:31.182Z",
+  "updatedAt": "2026-12-15T21:53:59.859Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 142,
-    "pendientes": 106
+    "enviados": 143,
+    "pendientes": 105
   },
   "contacts": [
     {
@@ -1612,9 +1612,10 @@
       "displayPhone": "+51 959 399 022",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:53 p. m.",
+      "justSent": true
     },
     {
       "id": 161,
