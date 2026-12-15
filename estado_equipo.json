@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T13:42:12.724Z",
+  "updatedAt": "2026-12-15T13:43:08.115Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 27,
-    "pendientes": 221
+    "enviados": 28,
+    "pendientes": 220
   },
   "contacts": [
     {
@@ -858,9 +858,10 @@
       "displayPhone": "+51 941 872 066",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "08:43 a. m.",
+      "justSent": true
     },
     {
       "id": 85,
