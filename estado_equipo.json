@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:59:07.120Z",
+  "updatedAt": "2026-12-15T17:59:50.197Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 44,
-    "pendientes": 204
+    "enviados": 45,
+    "pendientes": 203
   },
   "contacts": [
     {
@@ -1112,9 +1112,10 @@
       "displayPhone": "+51 950 314 407",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:59 p. m.",
+      "justSent": true
     },
     {
       "id": 110,
