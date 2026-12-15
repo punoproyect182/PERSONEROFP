@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:39:49.700Z",
+  "updatedAt": "2026-12-15T19:40:46.760Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 102,
-    "pendientes": 146
+    "enviados": 103,
+    "pendientes": 145
   },
   "contacts": [
     {
@@ -1811,9 +1811,10 @@
       "displayPhone": "+51 968 773 399",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:40 p. m.",
+      "justSent": true
     },
     {
       "id": 178,
