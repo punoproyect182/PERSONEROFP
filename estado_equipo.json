@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T18:13:01.732Z",
+  "updatedAt": "2026-12-15T18:13:49.072Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 54,
-    "pendientes": 194
+    "enviados": 55,
+    "pendientes": 193
   },
   "contacts": [
     {
@@ -1522,9 +1522,10 @@
       "displayPhone": "+51 953 743 362",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "01:13 p. m.",
+      "justSent": true
     },
     {
       "id": 150,
