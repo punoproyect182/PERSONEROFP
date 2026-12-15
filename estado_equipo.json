@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T20:00:50.189Z",
+  "updatedAt": "2026-12-15T20:01:35.267Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 119,
-    "pendientes": 129
+    "enviados": 120,
+    "pendientes": 128
   },
   "contacts": [
     {
@@ -2426,9 +2426,10 @@
       "displayPhone": "+51 995 466 320",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "03:01 p. m.",
+      "justSent": true
     },
     {
       "id": 238,
