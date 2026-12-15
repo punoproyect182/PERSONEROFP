@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:40:48.317Z",
+  "updatedAt": "2026-12-15T21:41:31.586Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 134,
-    "pendientes": 114
+    "enviados": 135,
+    "pendientes": 113
   },
   "contacts": [
     {
@@ -1284,9 +1284,10 @@
       "displayPhone": "+51 951 414 128",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:41 p. m.",
+      "justSent": true
     },
     {
       "id": 129,
