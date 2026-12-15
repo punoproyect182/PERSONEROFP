@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T17:54:29.715Z",
+  "updatedAt": "2026-12-15T17:55:09.344Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 40,
-    "pendientes": 208
+    "enviados": 41,
+    "pendientes": 207
   },
   "contacts": [
     {
@@ -828,9 +828,10 @@
       "displayPhone": "+51 941 589 367",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "12:55 p. m.",
+      "justSent": true
     },
     {
       "id": 82,
