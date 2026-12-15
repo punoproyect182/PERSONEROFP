@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:41:57.905Z",
+  "updatedAt": "2026-12-15T21:43:31.187Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 136,
-    "pendientes": 112
+    "enviados": 137,
+    "pendientes": 111
   },
   "contacts": [
     {
@@ -1366,9 +1366,10 @@
       "displayPhone": "+51 951 670 444",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:43 p. m.",
+      "justSent": true
     },
     {
       "id": 137,
