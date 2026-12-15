@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:59:00.902Z",
+  "updatedAt": "2026-12-15T19:59:50.508Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 117,
-    "pendientes": 131
+    "enviados": 118,
+    "pendientes": 130
   },
   "contacts": [
     {
@@ -1937,9 +1937,10 @@
       "displayPhone": "+51 973 502 098",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:59 p. m.",
+      "justSent": true
     },
     {
       "id": 190,
