@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T21:28:03.256Z",
+  "updatedAt": "2026-12-15T21:29:38.953Z",
   "updatedBy": "Drake",
   "resumen": {
     "total": 248,
-    "enviados": 127,
-    "pendientes": 121
+    "enviados": 128,
+    "pendientes": 120
   },
   "contacts": [
     {
@@ -965,9 +965,10 @@
       "displayPhone": "+51 945 568 750",
       "name": "",
       "assignedTo": "Drake",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Drake",
+      "sentAt": "04:29 p. m.",
+      "justSent": true
     },
     {
       "id": 97,
