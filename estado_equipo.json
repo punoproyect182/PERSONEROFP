@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T19:38:20.647Z",
+  "updatedAt": "2026-12-15T19:39:12.924Z",
   "updatedBy": "Armida",
   "resumen": {
     "total": 248,
-    "enviados": 100,
-    "pendientes": 148
+    "enviados": 101,
+    "pendientes": 147
   },
   "contacts": [
     {
@@ -1485,9 +1485,10 @@
       "displayPhone": "+51 952 700 074",
       "name": "",
       "assignedTo": "Armida",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Armida",
+      "sentAt": "02:39 p. m.",
+      "justSent": true
     },
     {
       "id": 146,
