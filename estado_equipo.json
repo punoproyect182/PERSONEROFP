@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T18:28:14.684Z",
+  "updatedAt": "2026-12-15T18:29:51.626Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 67,
-    "pendientes": 181
+    "enviados": 68,
+    "pendientes": 180
   },
   "contacts": [
     {
@@ -432,9 +432,10 @@
       "displayPhone": "+51 921 661 518",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "01:29 p. m.",
+      "justSent": true
     },
     {
       "id": 43,
