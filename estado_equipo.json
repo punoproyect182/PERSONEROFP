@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T02:13:35.978Z",
+  "updatedAt": "2026-12-16T02:15:06.954Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 148,
-    "pendientes": 100
+    "enviados": 149,
+    "pendientes": 99
   },
   "contacts": [
     {
@@ -1785,9 +1785,10 @@
       "displayPhone": "+51 967 675 429",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "09:15 p. m.",
+      "justSent": true
     },
     {
       "id": 175,
