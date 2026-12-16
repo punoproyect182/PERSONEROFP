@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T03:48:29.170Z",
+  "updatedAt": "2026-12-16T03:49:23.900Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 174,
-    "pendientes": 74
+    "enviados": 175,
+    "pendientes": 73
   },
   "contacts": [
     {
@@ -326,10 +326,11 @@
       "phone": "51916607068",
       "displayPhone": "+51 916 607 068",
       "name": "",
-      "assignedTo": "Roxana",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "assignedTo": "Mijjail",
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "10:49 p. m.",
+      "justSent": true
     },
     {
       "id": 32,
