@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T02:31:29.070Z",
+  "updatedAt": "2026-12-16T02:32:54.063Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 158,
-    "pendientes": 90
+    "enviados": 159,
+    "pendientes": 89
   },
   "contacts": [
     {
@@ -2195,9 +2195,10 @@
       "displayPhone": "+51 985 582 626",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "09:32 p. m.",
+      "justSent": true
     },
     {
       "id": 215,
