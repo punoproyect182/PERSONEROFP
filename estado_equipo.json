@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T03:44:07.539Z",
-  "updatedBy": "Drake",
+  "updatedAt": "2026-12-16T03:46:20.390Z",
+  "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 172,
-    "pendientes": 76
+    "enviados": 173,
+    "pendientes": 75
   },
   "contacts": [
     {
@@ -32,10 +32,11 @@
       "phone": "51900617458",
       "displayPhone": "+51 900 617 458",
       "name": "",
-      "assignedTo": "Roxana",
+      "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:02 p. m."
+      "sentAt": "10:02 p. m.",
+      "justSent": true
     },
     {
       "id": 4,
@@ -65,17 +66,19 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:17 p. m."
+      "sentAt": "01:17 p. m.",
+      "justSent": true
     },
     {
       "id": 7,
       "phone": "51905593234",
       "displayPhone": "+51 905 593 234",
       "name": "",
-      "assignedTo": "Roxana",
+      "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:04 p. m."
+      "sentAt": "10:04 p. m.",
+      "justSent": true
     },
     {
       "id": 8,
@@ -105,17 +108,19 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:19 p. m."
+      "sentAt": "01:19 p. m.",
+      "justSent": true
     },
     {
       "id": 11,
       "phone": "51907056969",
       "displayPhone": "+51 907 056 969",
       "name": "",
-      "assignedTo": "Roxana",
+      "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:28 p. m."
+      "sentAt": "10:28 p. m.",
+      "justSent": true
     },
     {
       "id": 12,
@@ -145,17 +150,19 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:20 p. m."
+      "sentAt": "01:20 p. m.",
+      "justSent": true
     },
     {
       "id": 15,
       "phone": "51910532500",
       "displayPhone": "+51 910 532 500",
       "name": "",
-      "assignedTo": "Roxana",
+      "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:29 p. m."
+      "sentAt": "10:29 p. m.",
+      "justSent": true
     },
     {
       "id": 16,
@@ -185,17 +192,19 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:21 p. m."
+      "sentAt": "01:21 p. m.",
+      "justSent": true
     },
     {
       "id": 19,
       "phone": "51913287261",
       "displayPhone": "+51 913 287 261",
       "name": "",
-      "assignedTo": "Roxana",
+      "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:30 p. m."
+      "sentAt": "10:30 p. m.",
+      "justSent": true
     },
     {
       "id": 20,
@@ -225,17 +234,19 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:23 p. m."
+      "sentAt": "01:23 p. m.",
+      "justSent": true
     },
     {
       "id": 23,
       "phone": "51913798082",
       "displayPhone": "+51 913 798 082",
       "name": "",
-      "assignedTo": "Roxana",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "assignedTo": "Mijjail",
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "10:46 p. m.",
+      "justSent": true
     },
     {
       "id": 24,
@@ -265,7 +276,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:24 p. m."
+      "sentAt": "01:24 p. m.",
+      "justSent": true
     },
     {
       "id": 27,
@@ -305,7 +317,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:25 p. m."
+      "sentAt": "01:25 p. m.",
+      "justSent": true
     },
     {
       "id": 31,
@@ -345,7 +358,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:27 p. m."
+      "sentAt": "01:27 p. m.",
+      "justSent": true
     },
     {
       "id": 35,
@@ -385,7 +399,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:28 p. m."
+      "sentAt": "01:28 p. m.",
+      "justSent": true
     },
     {
       "id": 39,
@@ -425,7 +440,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:29 p. m."
+      "sentAt": "01:29 p. m.",
+      "justSent": true
     },
     {
       "id": 43,
@@ -465,7 +481,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:31 p. m."
+      "sentAt": "01:31 p. m.",
+      "justSent": true
     },
     {
       "id": 47,
@@ -505,7 +522,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:33 p. m."
+      "sentAt": "01:33 p. m.",
+      "justSent": true
     },
     {
       "id": 51,
@@ -545,7 +563,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:34 p. m."
+      "sentAt": "01:34 p. m.",
+      "justSent": true
     },
     {
       "id": 55,
@@ -585,7 +604,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:35 p. m."
+      "sentAt": "01:35 p. m.",
+      "justSent": true
     },
     {
       "id": 59,
@@ -625,7 +645,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:37 p. m."
+      "sentAt": "01:37 p. m.",
+      "justSent": true
     },
     {
       "id": 63,
@@ -665,7 +686,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:39 p. m."
+      "sentAt": "01:39 p. m.",
+      "justSent": true
     },
     {
       "id": 67,
@@ -705,7 +727,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:40 p. m."
+      "sentAt": "01:40 p. m.",
+      "justSent": true
     },
     {
       "id": 71,
@@ -745,7 +768,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:41 p. m."
+      "sentAt": "01:41 p. m.",
+      "justSent": true
     },
     {
       "id": 75,
@@ -785,7 +809,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:42 p. m."
+      "sentAt": "01:42 p. m.",
+      "justSent": true
     },
     {
       "id": 79,
@@ -825,7 +850,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:44 p. m."
+      "sentAt": "01:44 p. m.",
+      "justSent": true
     },
     {
       "id": 83,
@@ -865,7 +891,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:45 p. m."
+      "sentAt": "01:45 p. m.",
+      "justSent": true
     },
     {
       "id": 87,
@@ -905,7 +932,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:46 p. m."
+      "sentAt": "01:46 p. m.",
+      "justSent": true
     },
     {
       "id": 91,
@@ -945,7 +973,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:48 p. m."
+      "sentAt": "01:48 p. m.",
+      "justSent": true
     },
     {
       "id": 95,
@@ -985,7 +1014,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:49 p. m."
+      "sentAt": "01:49 p. m.",
+      "justSent": true
     },
     {
       "id": 99,
@@ -1025,7 +1055,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:50 p. m."
+      "sentAt": "01:50 p. m.",
+      "justSent": true
     },
     {
       "id": 103,
@@ -1065,7 +1096,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:52 p. m."
+      "sentAt": "01:52 p. m.",
+      "justSent": true
     },
     {
       "id": 107,
@@ -1105,7 +1137,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:54 p. m."
+      "sentAt": "01:54 p. m.",
+      "justSent": true
     },
     {
       "id": 111,
@@ -1145,7 +1178,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:55 p. m."
+      "sentAt": "01:55 p. m.",
+      "justSent": true
     },
     {
       "id": 115,
@@ -1185,7 +1219,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:57 p. m."
+      "sentAt": "01:57 p. m.",
+      "justSent": true
     },
     {
       "id": 119,
@@ -1225,7 +1260,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:58 p. m."
+      "sentAt": "01:58 p. m.",
+      "justSent": true
     },
     {
       "id": 123,
@@ -1265,7 +1301,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "01:59 p. m."
+      "sentAt": "01:59 p. m.",
+      "justSent": true
     },
     {
       "id": 127,
@@ -1305,7 +1342,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:00 p. m."
+      "sentAt": "02:00 p. m.",
+      "justSent": true
     },
     {
       "id": 131,
@@ -1345,7 +1383,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:01 p. m."
+      "sentAt": "02:01 p. m.",
+      "justSent": true
     },
     {
       "id": 135,
@@ -1385,7 +1424,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:03 p. m."
+      "sentAt": "02:03 p. m.",
+      "justSent": true
     },
     {
       "id": 139,
@@ -1425,7 +1465,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:04 p. m."
+      "sentAt": "02:04 p. m.",
+      "justSent": true
     },
     {
       "id": 143,
@@ -1465,7 +1506,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:05 p. m."
+      "sentAt": "02:05 p. m.",
+      "justSent": true
     },
     {
       "id": 147,
@@ -1505,7 +1547,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:07 p. m."
+      "sentAt": "02:07 p. m.",
+      "justSent": true
     },
     {
       "id": 151,
@@ -1545,7 +1588,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:08 p. m."
+      "sentAt": "02:08 p. m.",
+      "justSent": true
     },
     {
       "id": 155,
@@ -1585,7 +1629,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "02:09 p. m."
+      "sentAt": "02:09 p. m.",
+      "justSent": true
     },
     {
       "id": 159,
@@ -1625,7 +1670,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:09 p. m."
+      "sentAt": "09:09 p. m.",
+      "justSent": true
     },
     {
       "id": 163,
@@ -1665,7 +1711,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:12 p. m."
+      "sentAt": "09:12 p. m.",
+      "justSent": true
     },
     {
       "id": 167,
@@ -1705,7 +1752,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:13 p. m."
+      "sentAt": "09:13 p. m.",
+      "justSent": true
     },
     {
       "id": 171,
@@ -1745,7 +1793,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:15 p. m."
+      "sentAt": "09:15 p. m.",
+      "justSent": true
     },
     {
       "id": 175,
@@ -1785,7 +1834,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:16 p. m."
+      "sentAt": "09:16 p. m.",
+      "justSent": true
     },
     {
       "id": 179,
@@ -1825,7 +1875,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:20 p. m."
+      "sentAt": "09:20 p. m.",
+      "justSent": true
     },
     {
       "id": 183,
@@ -1865,7 +1916,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:21 p. m."
+      "sentAt": "09:21 p. m.",
+      "justSent": true
     },
     {
       "id": 187,
@@ -1905,7 +1957,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:23 p. m."
+      "sentAt": "09:23 p. m.",
+      "justSent": true
     },
     {
       "id": 191,
@@ -1945,7 +1998,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:25 p. m."
+      "sentAt": "09:25 p. m.",
+      "justSent": true
     },
     {
       "id": 195,
@@ -1985,7 +2039,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:26 p. m."
+      "sentAt": "09:26 p. m.",
+      "justSent": true
     },
     {
       "id": 199,
@@ -2025,7 +2080,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:27 p. m."
+      "sentAt": "09:27 p. m.",
+      "justSent": true
     },
     {
       "id": 203,
@@ -2065,7 +2121,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:30 p. m."
+      "sentAt": "09:30 p. m.",
+      "justSent": true
     },
     {
       "id": 207,
@@ -2105,7 +2162,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:31 p. m."
+      "sentAt": "09:31 p. m.",
+      "justSent": true
     },
     {
       "id": 211,
@@ -2145,7 +2203,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:32 p. m."
+      "sentAt": "09:32 p. m.",
+      "justSent": true
     },
     {
       "id": 215,
@@ -2185,7 +2244,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:35 p. m."
+      "sentAt": "09:35 p. m.",
+      "justSent": true
     },
     {
       "id": 219,
@@ -2225,7 +2285,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:37 p. m."
+      "sentAt": "09:37 p. m.",
+      "justSent": true
     },
     {
       "id": 223,
@@ -2265,7 +2326,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:38 p. m."
+      "sentAt": "09:38 p. m.",
+      "justSent": true
     },
     {
       "id": 227,
@@ -2305,7 +2367,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:39 p. m."
+      "sentAt": "09:39 p. m.",
+      "justSent": true
     },
     {
       "id": 231,
@@ -2345,7 +2408,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:40 p. m."
+      "sentAt": "09:40 p. m.",
+      "justSent": true
     },
     {
       "id": 235,
@@ -2385,7 +2449,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "09:59 p. m."
+      "sentAt": "09:59 p. m.",
+      "justSent": true
     },
     {
       "id": 239,
@@ -2425,7 +2490,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:00 p. m."
+      "sentAt": "10:00 p. m.",
+      "justSent": true
     },
     {
       "id": 243,
@@ -2465,7 +2531,8 @@
       "assignedTo": "Mijjail",
       "status": "sent",
       "sentBy": "Mijjail",
-      "sentAt": "10:01 p. m."
+      "sentAt": "10:01 p. m.",
+      "justSent": true
     },
     {
       "id": 247,
