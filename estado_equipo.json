@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T02:30:17.388Z",
+  "updatedAt": "2026-12-16T02:31:29.070Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 157,
-    "pendientes": 91
+    "enviados": 158,
+    "pendientes": 90
   },
   "contacts": [
     {
@@ -2154,9 +2154,10 @@
       "displayPhone": "+51 983 814 109",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "09:31 p. m.",
+      "justSent": true
     },
     {
       "id": 211,
