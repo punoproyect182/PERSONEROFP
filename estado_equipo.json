@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T02:09:48.137Z",
+  "updatedAt": "2026-12-16T02:12:34.181Z",
   "updatedBy": "Mijjail",
   "resumen": {
     "total": 248,
-    "enviados": 146,
-    "pendientes": 102
+    "enviados": 147,
+    "pendientes": 101
   },
   "contacts": [
     {
@@ -1703,9 +1703,10 @@
       "displayPhone": "+51 963 466 224",
       "name": "",
       "assignedTo": "Mijjail",
-      "status": "pending",
-      "sentBy": null,
-      "sentAt": null
+      "status": "sent",
+      "sentBy": "Mijjail",
+      "sentAt": "09:12 p. m.",
+      "justSent": true
     },
     {
       "id": 167,
